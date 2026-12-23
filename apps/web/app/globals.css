@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: light-dark(#f5f1e9, #111916);
+  --color-surface: light-dark(#fffdf8, #1b2620);
+  --color-line: light-dark(#d5d3c6, #34443a);
+  --color-ink: light-dark(#1b2620, #f5f1e9);
+  --color-muted: light-dark(#56655b, #a3b0a6);
+  --color-sage: light-dark(#4a6b46, #a9c3a4);
+  --color-on-sage: light-dark(#ffffff, #111916);
+  --color-pink: light-dark(#9c4467, #e7bdcd);
+  --color-lavender: light-dark(#6a4f86, #bfaad4);
+  --font-sans: ui-sans-serif, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-forest text-ink min-h-dvh text-sm antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .field {
+    @apply border-line bg-forest w-full rounded-md border px-3 py-2;
+  }
+  .btn {
+    @apply border-line hover:border-sage cursor-pointer rounded-md border px-3 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-sage text-on-sage border-transparent font-medium;
+  }
+  .label {
+    @apply text-muted mb-1 block text-xs;
+  }
+  .panel {
+    @apply border-line bg-surface rounded-lg border;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

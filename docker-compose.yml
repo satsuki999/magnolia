@@ -1,0 +1,21 @@
+name: magnolia
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: magnolia
+      POSTGRES_PASSWORD: ${MAGNOLIA_DB_PASSWORD:?définir MAGNOLIA_DB_PASSWORD dans .env}
+      POSTGRES_DB: magnolia
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U magnolia"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:
