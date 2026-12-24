@@ -2,24 +2,24 @@
 
 > Explore. Connect. Understand.
 
-Atelier d'enquête et de connaissances : dossiers, graphe d'entités, coffre Obsidian, CLI locale.
+Investigation and knowledge workspace: cases, entity graph, Obsidian vault, local CLI.
 
-Dépôt public : [github.com/satsuki999/magnolia](https://github.com/satsuki999/magnolia)
+Public repository: [github.com/satsuki999/magnolia](https://github.com/satsuki999/magnolia)
 
-## Ce qui tourne aujourd'hui
+## What ships today
 
-| Surface | Rôle |
+| Surface | Role |
 |---|---|
-| **Web** (`apps/web`) | Connexion, dossiers, graphe ROOTS, lecture du coffre |
-| **API** (`apps/api`) | Auth, isolation par organisation, cas, graphe, import du coffre |
-| **CLI** (`apps/cli`) | Scan, export, recherche, SHA-256, terminal local |
-| **LINEN** (`modules/linen`) | IBAN, BIC, relevés camt.053 — bibliothèque, sans écran |
+| **Web** (`apps/web`) | Sign-in, cases, ROOTS graph, vault reader |
+| **API** (`apps/api`) | Auth, organization isolation, cases, graph, vault import |
+| **CLI** (`apps/cli`) | Scan, export, search, SHA-256, local terminal |
+| **LINEN** (`modules/linen`) | IBAN, BIC, camt.053 statements — library, no screen |
 
-Les modules OSINT, blockchain, documents OCR, registres d'entreprises, agents et arsenal de plugins sont prévus. Ils ne sont pas livrés.
+OSINT, blockchain, OCR documents, company registries, agents, and the plugin arsenal are planned. They are not shipped.
 
-## Démarrage rapide
+## Quick start
 
-Prérequis : Git, Docker, Python 3.12+, Node.js 20+.
+Requirements: Git, Docker, Python 3.12+, Node.js 20+.
 
 ```powershell
 git clone https://github.com/satsuki999/magnolia.git
@@ -27,7 +27,7 @@ cd magnolia
 copy .env.example .env
 ```
 
-Renseigner `MAGNOLIA_DB_PASSWORD` et le même mot de passe dans `MAGNOLIA_DATABASE_URL`. Guide complet : [docs/INSTALL.md](docs/INSTALL.md).
+Set `MAGNOLIA_DB_PASSWORD` and use the same password in `MAGNOLIA_DATABASE_URL`. Full guide: [docs/INSTALL.md](docs/INSTALL.md).
 
 ```powershell
 docker compose up -d
@@ -38,7 +38,7 @@ cd apps\api
 ..\..\.venv\Scripts\python.exe -m uvicorn magnolia_api.main:app --host 127.0.0.1 --port 8100
 ```
 
-Dans un second terminal :
+In a second terminal:
 
 ```powershell
 cd apps\web
@@ -46,9 +46,9 @@ npm install
 npm run dev
 ```
 
-Ouvrir [http://127.0.0.1:3100](http://127.0.0.1:3100).
+Open [http://127.0.0.1:3100](http://127.0.0.1:3100).
 
-CLI :
+CLI:
 
 ```powershell
 .\apps\cli\magnolia.cmd --help
@@ -56,15 +56,15 @@ CLI :
 
 ## Documentation
 
-- [Guide d'installation](docs/INSTALL.md)
-- [Liste des outils](docs/TOOLBOX.md)
+- [Install guide](docs/INSTALL.md)
+- [Toolbox](docs/TOOLBOX.md)
 - [CLI](docs/CLI.md)
 - [LINEN](modules/linen/README.md)
 
-## Statut
+## Status
 
-Développement actif. L'interface est en français. Les enregistrements de démo du coffre de test sont fictifs.
+Active development. The web UI is in French. Demo records in the test vault are fictional.
 
-## Usage
+## Use
 
-MAGNOLIA sert à la recherche licite, à l'enseignement et aux enquêtes autorisées. Les données publiques ou autorisées uniquement. L'utilisateur reste responsable du respect des lois applicables.
+MAGNOLIA is for lawful research, education, and authorized investigations. Public or authorized data only. Users remain responsible for complying with applicable law.

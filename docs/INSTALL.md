@@ -1,27 +1,27 @@
-# Guide d'installation
+# Install guide
 
-MAGNOLIA se lance en local : PostgreSQL dans Docker, API FastAPI, interface Next.js, CLI Python.
+MAGNOLIA runs locally: PostgreSQL in Docker, FastAPI backend, Next.js UI, Python CLI.
 
-## Prérequis
+## Requirements
 
-| Outil | Version | Rôle |
+| Tool | Version | Role |
 |---|---|---|
-| Git | récent | cloner le dépôt |
+| Git | recent | clone the repository |
 | Docker Desktop | Compose v2 | PostgreSQL 16 |
-| Python | 3.12+ (CLI seule : 3.8+) | API, LINEN, CLI |
-| Node.js | 20+ | interface web |
-| npm | fourni avec Node | dépendances web |
+| Python | 3.12+ (CLI only: 3.8+) | API, LINEN, CLI |
+| Node.js | 20+ | web UI |
+| npm | bundled with Node | web dependencies |
 
-Windows, macOS et Linux. Les commandes PowerShell ci-dessous ont un équivalent `bash` indiqué quand le chemin change.
+Windows, macOS, and Linux. PowerShell commands below include a `bash` equivalent when the path changes.
 
-## 1. Cloner
+## 1. Clone
 
 ```powershell
 git clone https://github.com/satsuki999/magnolia.git
 cd magnolia
 ```
 
-## 2. Fichier d'environnement
+## 2. Environment file
 
 ```powershell
 copy .env.example .env
@@ -31,32 +31,32 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-Éditer `.env` :
+Edit `.env`:
 
 ```env
-MAGNOLIA_DB_PASSWORD=choisirUnMotDePasse
-MAGNOLIA_DATABASE_URL=postgresql+psycopg://magnolia:choisirUnMotDePasse@127.0.0.1:55432/magnolia
+MAGNOLIA_DB_PASSWORD=chooseAPassword
+MAGNOLIA_DATABASE_URL=postgresql+psycopg://magnolia:chooseAPassword@127.0.0.1:55432/magnolia
 MAGNOLIA_ALLOW_REGISTRATION=true
 MAGNOLIA_COOKIE_SECURE=false
 MAGNOLIA_VAULT_PATH=
 ```
 
-- Mot de passe : lettres et chiffres. Il est inséré dans l'URL de connexion.
-- `MAGNOLIA_VAULT_PATH` : dossier du coffre Obsidian, ou dossier parent qui contient `obsidian-vault/`. Laisser vide si vous n'importez pas de coffre.
-- Ne jamais committer `.env`.
+- Password: letters and digits. It is interpolated into the connection URL.
+- `MAGNOLIA_VAULT_PATH`: Obsidian vault folder, or a parent folder that contains `obsidian-vault/`. Leave empty if you are not importing a vault.
+- Never commit `.env`.
 
-## 3. Base PostgreSQL
+## 3. PostgreSQL
 
-Depuis la racine du dépôt :
+From the repository root:
 
 ```powershell
 docker compose up -d
 docker compose ps
 ```
 
-Le service écoute uniquement `127.0.0.1:55432`. Volume : `magnolia_db-data`.
+The service listens on `127.0.0.1:55432` only. Volume: `magnolia_db-data`.
 
-## 4. Environnement Python
+## 4. Python environment
 
 ```powershell
 python -m venv .venv
@@ -82,11 +82,11 @@ cd apps/api
 ../../.venv/bin/python -m alembic upgrade head
 ```
 
-À relancer après chaque nouvelle révision Alembic.
+Re-run after every new Alembic revision.
 
 ## 6. API
 
-Toujours depuis `apps/api`, `.env` à la racine du dépôt :
+Still from `apps/api`, with `.env` at the repository root:
 
 ```powershell
 ..\..\.venv\Scripts\python.exe -m uvicorn magnolia_api.main:app --host 127.0.0.1 --port 8100
@@ -96,35 +96,35 @@ Toujours depuis `apps/api`, `.env` à la racine du dépôt :
 ../../.venv/bin/python -m uvicorn magnolia_api.main:app --host 127.0.0.1 --port 8100
 ```
 
-Santé : [http://127.0.0.1:8100/api/health](http://127.0.0.1:8100/api/health) doit renvoyer `{"status":"ok"}`.
+Health: [http://127.0.0.1:8100/api/health](http://127.0.0.1:8100/api/health) should return `{"status":"ok"}`.
 
-## 7. Interface web
+## 7. Web UI
 
-Second terminal, depuis `apps/web` :
+Second terminal, from `apps/web`:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Ouvrir [http://127.0.0.1:3100](http://127.0.0.1:3100).
+Open [http://127.0.0.1:3100](http://127.0.0.1:3100).
 
-Créer un compte (e-mail, mot de passe d'au moins 12 caractères, nom d'organisation). Ensuite : créer un dossier, ou **Importer le coffre** si `MAGNOLIA_VAULT_PATH` pointe vers un dossier lisible.
+Create an account (email, password of at least 12 characters, organization name). Then create a case, or **Importer le coffre** if `MAGNOLIA_VAULT_PATH` points at a readable folder.
 
-L'interface proxifie `/api` vers `MAGNOLIA_API_URL` (défaut `http://127.0.0.1:8100`).
+The UI proxies `/api` to `MAGNOLIA_API_URL` (default `http://127.0.0.1:8100`).
 
 ## 8. CLI
 
-La CLI n'a besoin que de Python 3.8+ et de la bibliothèque standard. Pas d'accès réseau.
+The CLI needs Python 3.8+ and the standard library only. No network access.
 
-Windows, depuis la racine du dépôt :
+Windows, from the repository root:
 
 ```powershell
 .\apps\cli\magnolia.cmd --help
 .\apps\cli\magnolia.cmd --version
 ```
 
-Pour l'avoir dans le PATH utilisateur :
+To put it on the user PATH:
 
 ```powershell
 $cli = (Resolve-Path .\apps\cli).Path
@@ -134,16 +134,16 @@ if ($userPath -notlike "*$cli*") {
 }
 ```
 
-Rouvrir le terminal, puis `magnolia --help`.
+Reopen the terminal, then run `magnolia --help`.
 
-Linux / macOS :
+Linux / macOS:
 
 ```bash
 chmod +x apps/cli/magnolia apps/cli/magnolia-terminal
 ./apps/cli/magnolia --help
 ```
 
-Terminal graphique local (commandes Magnolia uniquement) :
+Local graphical terminal (Magnolia commands only):
 
 ```powershell
 .\apps\cli\magnolia-terminal.cmd
@@ -153,11 +153,11 @@ Terminal graphique local (commandes Magnolia uniquement) :
 ./apps/cli/magnolia-terminal
 ```
 
-Il écoute `127.0.0.1` à partir du port 8765 et ouvre le navigateur. Détail des commandes : [CLI.md](CLI.md).
+It listens on `127.0.0.1` starting at port 8765 and opens the browser. Command details: [CLI.md](CLI.md).
 
-## 9. Vérifier
+## 9. Verify
 
-API (PostgreSQL démarré, `.env` renseigné) :
+API (PostgreSQL running, `.env` filled in):
 
 ```powershell
 cd apps\api
@@ -165,7 +165,7 @@ cd apps\api
 ..\..\.venv\Scripts\python.exe -m pytest
 ```
 
-LINEN :
+LINEN:
 
 ```powershell
 cd modules\linen
@@ -173,41 +173,41 @@ cd modules\linen
 ..\..\.venv\Scripts\python.exe -m pytest
 ```
 
-Web :
+Web:
 
 ```powershell
 cd apps\web
 npm run typecheck
 ```
 
-CLI :
+CLI:
 
 ```powershell
 .\apps\cli\magnolia.cmd scan apps\api\tests\fixtures\vault
 ```
 
-Les tests API recréent le schéma de la base jetable `magnolia_test` sur le même serveur. Ils ne touchent pas la base `magnolia`.
+API tests recreate the schema of the disposable `magnolia_test` database on the same server. They do not touch the `magnolia` database.
 
-## Arrêt
+## Stop
 
-- API et web : `Ctrl+C` dans leurs terminaux
-- Terminal CLI : `Ctrl+C`
-- Base : `docker compose stop` (les données restent dans le volume)
+- API and web: `Ctrl+C` in their terminals
+- CLI terminal: `Ctrl+C`
+- Database: `docker compose stop` (data stays in the volume)
 
-## Dépannage
+## Troubleshooting
 
-| Symptôme | Cause probable | Action |
+| Symptom | Likely cause | Action |
 |---|---|---|
-| `MAGNOLIA_DB_PASSWORD` manquant au `compose up` | `.env` absent ou vide | copier `.env.example`, renseigner le mot de passe |
-| API : erreur de connexion PostgreSQL | conteneur arrêté, ou mot de passe différent entre `.env` et le volume déjà créé | `docker compose up -d` ; si le mot de passe a changé après le premier démarrage, le volume garde l'ancien |
-| `/api/health` échoue | migrations non appliquées | `alembic upgrade head` dans `apps/api` |
-| Web : « Serveur injoignable » | API arrêtée, ou port 8100 occupé | relancer uvicorn ; vérifier `MAGNOLIA_API_URL` |
-| Import du coffre indisponible | `MAGNOLIA_VAULT_PATH` vide ou dossier introuvable | corriger le chemin, redémarrer l'API |
-| `magnolia` introuvable | PATH pas rechargé | rouvrir le terminal, ou lancer `.\apps\cli\magnolia.cmd` |
-| Python 3.8+ est requis | `py` / `python` absent du PATH | installer Python, cocher « Add to PATH » |
-| Port 3100, 8100 ou 55432 déjà pris | autre instance | arrêter l'ancien processus |
+| `MAGNOLIA_DB_PASSWORD` missing on `compose up` | `.env` missing or empty | copy `.env.example`, set the password |
+| API: PostgreSQL connection error | container stopped, or password differs between `.env` and the existing volume | `docker compose up -d`; if the password changed after first start, the volume still has the old one |
+| `/api/health` fails | migrations not applied | `alembic upgrade head` in `apps/api` |
+| Web: “Serveur injoignable” | API stopped, or port 8100 taken | restart uvicorn; check `MAGNOLIA_API_URL` |
+| Vault import unavailable | `MAGNOLIA_VAULT_PATH` empty or folder missing | fix the path, restart the API |
+| `magnolia` not found | PATH not reloaded | reopen the terminal, or run `.\apps\cli\magnolia.cmd` |
+| Python 3.8+ is required | `py` / `python` not on PATH | install Python, enable “Add to PATH” |
+| Port 3100, 8100, or 55432 already taken | another instance | stop the old process |
 
-## Mise à jour
+## Update
 
 ```powershell
 git pull
@@ -218,4 +218,4 @@ cd ..\web
 npm install
 ```
 
-Puis relancer API et web.
+Then restart the API and the web UI.

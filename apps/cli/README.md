@@ -1,3 +1,3 @@
 # Magnolia CLI
 
-Voir [docs/CLI.md](../../docs/CLI.md) et le [guide d'installation](../../docs/INSTALL.md).
+See [docs/CLI.md](../../docs/CLI.md) and the [install guide](../../docs/INSTALL.md).

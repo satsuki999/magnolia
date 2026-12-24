@@ -13,3 +13,4 @@
 ## 2026-12-25, session cursor-2026-12-25
 
 - DOC-1 : README, `docs/INSTALL.md`, `docs/TOOLBOX.md`, `docs/CLI.md`. CLI 1.0 copiée dans `apps/cli/` (chemins personnels retirés du terminal).
+- Public docs translated to English: README, install guide, toolbox, CLI, LINEN, `.env.example`.

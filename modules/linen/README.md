@@ -1,26 +1,26 @@
 # LINEN
 
-Contrôle de coordonnées bancaires et lecture de relevés. Bibliothèque Python sans dépendance, sans réseau et sans accès à la base.
+Bank-detail checks and statement reading. Dependency-free Python library, no network, no database access.
 
-| Fonction | Rôle |
+| Function | Role |
 |---|---|
-| `parse_iban(texte)` | Pays, longueur, structure et clé de contrôle. Clé RIB vérifiée pour la France et Monaco. |
-| `parse_bic(texte)` | Format, pays, agence, code de test. |
-| `parse_camt053(octets)` | Relevés ISO 20022 camt.053 : soldes, écritures, contrepartie, écart entre soldes et écritures. |
+| `parse_iban(text)` | Country, length, structure, and check digits. RIB key checked for France and Monaco. |
+| `parse_bic(text)` | Format, country, branch, test code. |
+| `parse_camt053(bytes)` | ISO 20022 camt.053 statements: balances, entries, counterparty, gap between balances and entries. |
 
-Une entrée refusée lève `LinenError`, avec un `code` stable (`iban.checksum`, `camt053.doctype`…) et un message en français qui ne contient pas de numéro de compte. Pour les journaux, utiliser `Iban.masked`.
+A rejected input raises `LinenError`, with a stable `code` (`iban.checksum`, `camt053.doctype`, …) and a French message that does not contain an account number. For logs, use `Iban.masked`.
 
-## Limites
+## Limits
 
-- Un IBAN ou un BIC valide est **bien formé**. Rien ne prouve que le compte existe, ni à qui il appartient.
-- Les clés nationales hors France et Monaco ne sont pas vérifiées (`national_key_checked` vaut `False`).
-- `Statement.difference` détecte une écriture manquante ou modifiée, pas un relevé falsifié de façon cohérente.
-- Seul camt.053 est lu, jusqu'à 10 Mo. MT940, CSV, OFX et PDF ne sont pas pris en charge.
-- Aucune route API, aucun écran et aucune proposition vers ROOTS pour l'instant.
+- A valid IBAN or BIC is **well-formed**. Nothing proves the account exists, or who owns it.
+- National keys outside France and Monaco are not checked (`national_key_checked` is `False`).
+- `Statement.difference` detects a missing or altered entry, not a consistently forged statement.
+- Only camt.053 is read, up to 10 MB. MT940, CSV, OFX, and PDF are not supported.
+- No API route, screen, or ROOTS proposal yet.
 
-## Vérifier
+## Verify
 
-Depuis `modules/linen/` :
+From `modules/linen/`:
 
 ```powershell
 ..\..\.venv\Scripts\python.exe -m pytest

@@ -1,102 +1,102 @@
-# Liste des outils
+# Toolbox
 
-Inventaire de ce qui est réellement disponible dans ce dépôt. Un outil marqué **prévu** n'a ni route, ni écran, ni commande.
+Inventory of what this repository actually ships. A tool marked **planned** has no route, screen, or command.
 
-## Atelier web
+## Web workspace
 
-| Outil | Où | État |
+| Tool | Where | State |
 |---|---|---|
-| Création de compte, connexion, session cookie | `/` | livré |
-| Liste et création de dossiers | `/` | livré |
-| Import du coffre Obsidian vers un dossier BRAIN | `/` puis dossier | livré, si `MAGNOLIA_VAULT_PATH` est configuré |
-| Graphe d'entités et de relations (Sigma) | dossier, onglet graphe | livré |
-| Inspecteur : statut, confiance, source, notes, tags | dossier | livré |
-| Création d'entités, relations, sources | dossier | livré |
-| Connaissances : recherche, pôles, lecture Markdown, liens wiki | dossier, onglet connaissances | livré |
-| Thème clair / sombre | dossier | livré |
-| Plus courts chemins, métriques, import/export graphe, undo/redo | | prévu |
-| Palette de commandes, workflows | | prévu |
+| Account creation, sign-in, cookie session | `/` | shipped |
+| Case list and creation | `/` | shipped |
+| Obsidian vault import into a BRAIN case | `/` then case | shipped, if `MAGNOLIA_VAULT_PATH` is set |
+| Entity and relation graph (Sigma) | case, graph tab | shipped |
+| Inspector: status, confidence, source, notes, tags | case | shipped |
+| Create entities, relations, sources | case | shipped |
+| Knowledge: search, poles, Markdown reader, wiki links | case, knowledge tab | shipped |
+| Light / dark theme | case | shipped |
+| Shortest paths, metrics, graph import/export, undo/redo | | planned |
+| Command palette, workflows | | planned |
 
-Types d'entités du graphe : personne, organisation, domaine, adresse IP, e-mail, portefeuille, document, lieu, pôle, note, annexe.
+Graph entity types: person, organization, domain, IP address, email, wallet, document, location, pole, note, annex.
 
-Statuts : observé, rapporté, hypothèse. Un fait observé ou rapporté exige une source.
+Statuses: observed, reported, hypothesis. An observed or reported fact requires a source.
 
-## API HTTP
+## HTTP API
 
-Préfixe `/api`. Cookie de session. En-tête `X-Magnolia-Client: web` exigé hors `GET /api/health`.
+Prefix `/api`. Session cookie. Header `X-Magnolia-Client: web` required except for `GET /api/health`.
 
-| Méthode | Chemin | Rôle |
+| Method | Path | Role |
 |---|---|---|
-| `GET` | `/health` | santé + ping base |
-| `POST` | `/auth/register` | créer compte + organisation |
-| `POST` | `/auth/login` | ouvrir une session |
-| `POST` | `/auth/logout` | fermer la session |
-| `GET` | `/auth/me` | compte courant |
-| `GET` | `/cases` | lister les dossiers |
-| `POST` | `/cases` | créer un dossier |
-| `GET` | `/cases/{id}` | lire un dossier |
-| `DELETE` | `/cases/{id}` | supprimer un dossier (propriétaire) |
-| `GET` | `/cases/{id}/graph` | entités, relations, sources |
-| `POST` | `/cases/{id}/sources` | ajouter une source |
-| `POST` | `/cases/{id}/entities` | ajouter une entité |
-| `PATCH` | `/cases/{id}/entities/{eid}` | modifier une entité |
-| `DELETE` | `/cases/{id}/entities/{eid}` | supprimer une entité |
-| `POST` | `/cases/{id}/relations` | ajouter une relation |
-| `PATCH` | `/cases/{id}/relations/{rid}` | modifier une relation |
-| `DELETE` | `/cases/{id}/relations/{rid}` | supprimer une relation |
-| `GET` | `/knowledge/vault` | état du coffre configuré |
-| `POST` | `/knowledge/bootstrap` | créer le dossier BRAIN et importer |
-| `POST` | `/cases/{id}/knowledge/import` | réimporter le coffre dans le dossier |
-| `GET` | `/cases/{id}/knowledge` | totaux documents / notes / annexes / pôles |
-| `GET` | `/cases/{id}/knowledge/documents` | recherche paginée |
-| `GET` | `/cases/{id}/knowledge/resolve` | résoudre un lien wiki |
-| `GET` | `/cases/{id}/knowledge/documents/{doc}` | lire une note |
+| `GET` | `/health` | health + database ping |
+| `POST` | `/auth/register` | create account + organization |
+| `POST` | `/auth/login` | open a session |
+| `POST` | `/auth/logout` | close the session |
+| `GET` | `/auth/me` | current account |
+| `GET` | `/cases` | list cases |
+| `POST` | `/cases` | create a case |
+| `GET` | `/cases/{id}` | read a case |
+| `DELETE` | `/cases/{id}` | delete a case (owner) |
+| `GET` | `/cases/{id}/graph` | entities, relations, sources |
+| `POST` | `/cases/{id}/sources` | add a source |
+| `POST` | `/cases/{id}/entities` | add an entity |
+| `PATCH` | `/cases/{id}/entities/{eid}` | update an entity |
+| `DELETE` | `/cases/{id}/entities/{eid}` | delete an entity |
+| `POST` | `/cases/{id}/relations` | add a relation |
+| `PATCH` | `/cases/{id}/relations/{rid}` | update a relation |
+| `DELETE` | `/cases/{id}/relations/{rid}` | delete a relation |
+| `GET` | `/knowledge/vault` | configured vault status |
+| `POST` | `/knowledge/bootstrap` | create the BRAIN case and import |
+| `POST` | `/cases/{id}/knowledge/import` | reimport the vault into the case |
+| `GET` | `/cases/{id}/knowledge` | document / note / annex / pole totals |
+| `GET` | `/cases/{id}/knowledge/documents` | paginated search |
+| `GET` | `/cases/{id}/knowledge/resolve` | resolve a wiki link |
+| `GET` | `/cases/{id}/knowledge/documents/{doc}` | read a note |
 
-Rôles : `owner`, `analyst`, `viewer`. Un `viewer` lit, il n'écrit pas.
+Roles: `owner`, `analyst`, `viewer`. A `viewer` can read and cannot write.
 
-## CLI locale
+## Local CLI
 
-Bibliothèque standard, hors ligne. Détail : [CLI.md](CLI.md).
+Standard library, offline. Details: [CLI.md](CLI.md).
 
-| Commande | Rôle |
+| Command | Role |
 |---|---|
-| `magnolia scan <dossier>` | cartographier notes, liens wiki, URL, cibles manquantes |
-| `magnolia export <dossier>` | exporter les notes `.md` / `.txt` en JSON |
-| `magnolia search <dossier> <texte>` | chercher une chaîne dans les notes |
-| `magnolia hash <fichier>` | SHA-256 |
-| `magnolia verify <fichier> <sha256>` | comparer une empreinte |
-| `magnolia-terminal` | terminal local, mêmes commandes, pas de shell système |
+| `magnolia scan <folder>` | map notes, wiki links, URLs, missing targets |
+| `magnolia export <folder>` | export `.md` / `.txt` notes as JSON |
+| `magnolia search <folder> <text>` | search a string in notes |
+| `magnolia hash <file>` | SHA-256 |
+| `magnolia verify <file> <sha256>` | compare a digest |
+| `magnolia-terminal` | local terminal, same commands, no system shell |
 
-L'export JSON n'est pas encore importable dans l'atelier web. L'import web lit le coffre sur le disque via `MAGNOLIA_VAULT_PATH`.
+JSON export cannot be imported into the web workspace yet. Web import reads the vault from disk through `MAGNOLIA_VAULT_PATH`.
 
 ## LINEN
 
-Bibliothèque Python, sans réseau. Voir [modules/linen/README.md](../modules/linen/README.md).
+Python library, no network. See [modules/linen/README.md](../modules/linen/README.md).
 
-| Fonction | Rôle |
+| Function | Role |
 |---|---|
-| `parse_iban` | structure IBAN, clé de contrôle, clé RIB France / Monaco |
-| `parse_bic` | format BIC, pays, agence, code de test |
-| `parse_camt053` | relevé ISO 20022 camt.053, soldes, écritures, écart |
+| `parse_iban` | IBAN structure, check digits, France / Monaco RIB key |
+| `parse_bic` | BIC format, country, branch, test code |
+| `parse_camt053` | ISO 20022 camt.053 statement, balances, entries, difference |
 
-Un IBAN ou un BIC valide est bien formé. Cela ne prouve ni l'existence du compte, ni le titulaire. Pas de route API ni d'écran pour l'instant.
+A valid IBAN or BIC is well-formed. That does not prove the account exists or who owns it. No API route or screen yet.
 
-## Coffre de test
+## Test vault
 
-`apps/api/tests/fixtures/vault/` : mini-coffre fictif pour les tests et pour `magnolia scan`.
+`apps/api/tests/fixtures/vault/`: small fictional vault for tests and for `magnolia scan`.
 
-## Modules prévus, non livrés
+## Planned modules, not shipped
 
-| Module | Cible |
+| Module | Target |
 |---|---|
-| BLOOM | DNS, RDAP, certificats, sources publiques |
-| SAP | lecture seule Bitcoin, Ethereum, Solana |
-| PETAL | documents, OCR isolé, citations |
-| CANOPY | registres d'entreprises |
-| POLLEN | agents, fournisseurs, MCP, limites de coût |
-| ARSENAL | registre de plugins, SDK, workflows |
-| Worker Redis | tâches idempotentes |
+| BLOOM | DNS, RDAP, certificates, public sources |
+| SAP | read-only Bitcoin, Ethereum, Solana |
+| PETAL | documents, isolated OCR, citations |
+| CANOPY | company registries |
+| POLLEN | agents, providers, MCP, cost limits |
+| ARSENAL | plugin registry, SDK, workflows |
+| Redis worker | idempotent jobs |
 
-Candidats d'intégration cités dans les consignes d'ingénierie, non branchés : SpiderFoot, Amass, theHarvester, MISP, OpenCTI, YARA, ExifTool, Tika, Tesseract, DuckDB, Polars, NetworkX, Ollama.
+Integration candidates named in the engineering notes, not wired: SpiderFoot, Amass, theHarvester, MISP, OpenCTI, YARA, ExifTool, Tika, Tesseract, DuckDB, Polars, NetworkX, Ollama.
 
-Aucun de ces outils n'est installé ni exécuté par MAGNOLIA aujourd'hui.
+None of those tools are installed or executed by MAGNOLIA today.
