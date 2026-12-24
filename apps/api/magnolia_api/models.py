@@ -135,6 +135,38 @@ class Source(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 
+class Document(Base):
+    """Note ou annexe importée d'un coffre. Le texte intégral vit ici, pas dans l'entité."""
+
+    __tablename__ = "documents"
+    __table_args__ = (
+        _case_fk(),
+        _in_case_fk("source_id", "sources", None),
+        _in_case_fk("entity_id", "entities", "CASCADE"),
+        UniqueConstraint("org_id", "case_id", "id"),
+        UniqueConstraint("org_id", "case_id", "path"),
+        CheckConstraint("kind in ('note','annex')", name="kind"),
+        Index(None, "org_id", "case_id", "pole"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    org_id: Mapped[UUID]
+    case_id: Mapped[UUID]
+    path: Mapped[str] = mapped_column(String(500))
+    title: Mapped[str] = mapped_column(String(300))
+    pole: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(String(16))
+    body: Mapped[str] = mapped_column(Text)
+    sha256: Mapped[str] = mapped_column(String(64))
+    frontmatter: Mapped[dict] = mapped_column(JSONB, default=dict)
+    tags: Mapped[list[str]] = mapped_column(ARRAY(String(64)), default=list)
+    source_id: Mapped[UUID | None]
+    entity_id: Mapped[UUID | None]
+    acquired_at: Mapped[datetime]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
+
+
 class _Claim:
     """Champs communs aux entités et relations : ce qui est affirmé, et sur quelle base."""
 

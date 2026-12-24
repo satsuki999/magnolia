@@ -1,14 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { api, messageOf, type Case, type Me } from "@/lib/api";
+import { api, messageOf, type Case, type Me, type VaultStatus } from "@/lib/api";
 
 const PAGE = 50;
 
 export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
+  const router = useRouter();
   const [cases, setCases] = useState<Case[]>();
   const [total, setTotal] = useState(0);
+  const [vault, setVault] = useState<VaultStatus>();
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   const load = useCallback(async (offset: number) => {
@@ -25,6 +29,9 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
   }, []);
 
   useEffect(() => void load(0), [load]);
+  useEffect(() => {
+    api<VaultStatus>("/knowledge/vault").then(setVault, (cause) => setError(messageOf(cause)));
+  }, []);
 
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,6 +42,17 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
       await load(0);
     } catch (cause) {
       setError(messageOf(cause));
+    }
+  }
+
+  async function importBrain() {
+    setBusy(true);
+    try {
+      const created = await api<Case>("/knowledge/bootstrap", "POST");
+      router.push(`/cases/${created.id}`);
+    } catch (cause) {
+      setError(messageOf(cause));
+      setBusy(false);
     }
   }
 
@@ -56,6 +74,25 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
           <button onClick={logout} className="btn">Se déconnecter</button>
         </div>
       </header>
+
+      {me.role !== "viewer" && vault?.available && (
+        <section className="panel space-y-2 p-4">
+          <h2 className="font-semibold">Second brain</h2>
+          <p className="text-muted">
+            {vault.files} fichiers du coffre Obsidian sont prêts à être importés dans un dossier.
+          </p>
+          <button onClick={() => void importBrain()} disabled={busy} className="btn btn-primary">
+            {busy ? "Import en cours…" : "Importer toutes les connaissances"}
+          </button>
+        </section>
+      )}
+      {vault && !vault.available && (
+        <p className="text-muted">
+          {vault.configured
+            ? "Le coffre Obsidian est configuré mais introuvable sur le disque."
+            : "Aucun coffre Obsidian configuré (MAGNOLIA_VAULT_PATH)."}
+        </p>
+      )}
 
       {me.role !== "viewer" && (
         <form onSubmit={create} className="flex gap-2">

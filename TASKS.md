@@ -17,3 +17,5 @@ Statuts : `todo`, `in-progress`, `blocked`, `done`. Réserver une tâche avant d
 | CANOPY-1 | Registres d'entreprises | | `modules/canopy/` | JOBS-1 | todo |
 | POLLEN-1 | Agents, fournisseurs, MCP, limites de coût | | `modules/pollen/` | JOBS-1 | todo |
 | ARSENAL-1 | Registre de plugins, SDK, workflows | | `arsenal/`, `packages/sdk/` | JOBS-1 | todo |
+| KNOW-1 | Import du coffre Obsidian, recherche et lecture des notes | cursor-2026-12-23 | `apps/api/`, `apps/web/`, `migrations/` | CORE-1, ROOTS-1 | done |
+| DOC-1 | README, guide d'installation, liste des outils, CLI dans le dépôt | cursor-2026-12-25 | `README.md`, `docs/`, `apps/cli/` | KNOW-1 | done |

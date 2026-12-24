@@ -66,7 +66,66 @@ export const ENTITY_TYPES: Record<string, { label: string; color: string }> = {
   wallet: { label: "Portefeuille", color: "#c57f5b" },
   document: { label: "Document", color: "#8c9a90" },
   location: { label: "Lieu", color: "#5fa394" },
+  pole: { label: "Pôle", color: "#e7bdcd" },
+  note: { label: "Note", color: "#a9c3a4" },
+  annex: { label: "Annexe", color: "#bfaad4" },
 };
+
+export const POLE_LABELS: Record<string, string> = {
+  home: "Second brain",
+  moc: "Cartes thématiques",
+  quanty: "Quanty",
+  final_boss: "FINAL BOSS",
+  fiscalisto: "Fiscalisto / Banquisto",
+  analyst_cat: "Analyst Cat",
+  coach_meimei: "coach meimei",
+};
+
+export interface VaultStatus {
+  configured: boolean;
+  available: boolean;
+  files: number;
+}
+
+export interface KnowledgeSummary {
+  documents: number;
+  notes: number;
+  annexes: number;
+  poles: Record<string, number>;
+}
+
+export interface DocumentPreview {
+  id: string;
+  path: string;
+  title: string;
+  pole: string;
+  kind: string;
+  tags: string[];
+  entity_id: string | null;
+  preview: string;
+  updated_at: string;
+}
+
+export interface KnowledgeDocument extends DocumentPreview {
+  body: string;
+  sha256: string;
+  frontmatter: Record<string, unknown>;
+  source_id: string | null;
+  acquired_at: string;
+  outgoing: string[];
+  incoming: string[];
+}
+
+export interface KnowledgeImport {
+  documents: number;
+  created: number;
+  updated: number;
+  unchanged: number;
+  entities: number;
+  relations: number;
+  unresolved_links: number;
+  skipped: number;
+}
 
 export class ApiError extends Error {
   constructor(

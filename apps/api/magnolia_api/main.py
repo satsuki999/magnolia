@@ -3,14 +3,15 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from . import auth, cases
+from . import auth, cases, knowledge_routes
 from .security import Db, require_csrf_header
 
-app = FastAPI(title="MAGNOLIA API", version="0.1.0")
+app = FastAPI(title="MAGNOLIA API", version="0.2.0")
 
 guarded = [Depends(require_csrf_header)]
 app.include_router(auth.router, prefix="/api", dependencies=guarded)
 app.include_router(cases.router, prefix="/api", dependencies=guarded)
+app.include_router(knowledge_routes.router, prefix="/api", dependencies=guarded)
 
 
 @app.exception_handler(IntegrityError)

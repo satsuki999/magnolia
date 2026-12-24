@@ -18,10 +18,11 @@ interface Props {
   onSave: (changes: Record<string, unknown>) => Promise<void>;
   onDelete: () => Promise<void>;
   onLink: (toId: string, type: string) => Promise<void>;
+  onOpenNote?: () => void;
 }
 
 /** À monter avec `key={id + version}` : les champs repartent des valeurs enregistrées. */
-export function Inspector({ item, entities, sources, editable, onSave, onDelete, onLink }: Props) {
+export function Inspector({ item, entities, sources, editable, onSave, onDelete, onLink, onOpenNote }: Props) {
   const [status, setStatus] = useState<Status>(item.status);
   const [confirming, setConfirming] = useState(false);
   const isEntity = "label" in item;
@@ -55,6 +56,11 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
           <legend className="mb-3 font-semibold">
             {isEntity ? "Entité" : `${nameOf(item.from_id)} → ${nameOf(item.to_id)}`}
           </legend>
+          {onOpenNote && (
+            <button type="button" onClick={onOpenNote} className="btn w-full">
+              Ouvrir la note
+            </button>
+          )}
           {isEntity && (
             <label className="block">
               <span className="label">Nom</span>

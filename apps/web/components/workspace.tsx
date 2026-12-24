@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Inspector } from "@/components/inspector";
+import { KnowledgeView } from "@/components/knowledge-view";
 import {
   ApiError,
   api,
@@ -36,6 +37,7 @@ export function Workspace({ caseId }: { caseId: string }) {
   const [filter, setFilter] = useState("");
   const [error, setError] = useState("");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [pane, setPane] = useState<"graph" | "brain">("graph");
   const base = `/cases/${caseId}`;
 
   const reload = useCallback(async () => setGraph(await api<CaseGraph>(`${base}/graph`)), [base]);
@@ -126,12 +128,28 @@ export function Workspace({ caseId }: { caseId: string }) {
       <header className="border-line flex items-center gap-4 border-b px-4 py-3">
         <Link href="/" className="text-muted hover:text-ink">Dossiers</Link>
         <h1 className="min-w-0 flex-1 truncate font-semibold">{info.title}</h1>
+        <div className="flex gap-2">
+          <button onClick={() => setPane("graph")} aria-pressed={pane === "graph"} className="btn aria-pressed:border-sage">
+            Graphe
+          </button>
+          <button onClick={() => setPane("brain")} aria-pressed={pane === "brain"} className="btn aria-pressed:border-sage">
+            Cerveau
+          </button>
+        </div>
         <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="btn">
           {theme === "dark" ? "Thème clair" : "Thème sombre"}
         </button>
       </header>
       {error && <p role="alert" className="text-pink border-line border-b px-4 py-2">{error}</p>}
 
+      {pane === "brain" ? (
+        <KnowledgeView
+          caseId={caseId}
+          editable={editable}
+          selectedEntityId={entity?.id ?? null}
+          onSelectEntity={setSelectedId}
+        />
+      ) : (
       <div className="grid flex-1 md:min-h-0 md:grid-cols-[17rem_1fr_20rem]">
         <aside className="border-line space-y-5 overflow-y-auto border-r p-4" aria-label="Entités et sources">
           {editable && (
@@ -238,12 +256,18 @@ export function Workspace({ caseId }: { caseId: string }) {
                   setSelectedId(created.id);
                 })
               }
+              onOpenNote={
+                entity?.properties.document_id
+                  ? () => setPane("brain")
+                  : undefined
+              }
             />
           ) : (
             <p className="text-muted">Sélectionnez une entité ou une relation.</p>
           )}
         </aside>
       </div>
+      )}
     </div>
   );
 }

@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     session_hours: int = 12
     login_max_failures: int = 5
     login_window_minutes: int = 15
+    vault_path: str | None = None
 
 
 @lru_cache

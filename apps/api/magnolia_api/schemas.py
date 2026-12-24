@@ -166,3 +166,54 @@ class GraphOut(BaseModel):
     entities: list[EntityOut]
     relations: list[RelationOut]
     sources: list[SourceOut]
+
+
+class VaultStatus(BaseModel):
+    configured: bool
+    available: bool
+    files: int
+
+
+class KnowledgeImportOut(BaseModel):
+    documents: int
+    created: int
+    updated: int
+    unchanged: int
+    entities: int
+    relations: int
+    unresolved_links: int
+    skipped: int
+
+
+class KnowledgeSummary(BaseModel):
+    documents: int
+    notes: int
+    annexes: int
+    poles: dict[str, int]
+
+
+class DocumentPreview(Out):
+    id: UUID
+    path: str
+    title: str
+    pole: str
+    kind: str
+    tags: list[str]
+    entity_id: UUID | None
+    preview: str
+    updated_at: datetime
+
+
+class DocumentPage(BaseModel):
+    items: list[DocumentPreview]
+    total: int
+
+
+class DocumentOut(DocumentPreview):
+    body: str
+    sha256: str
+    frontmatter: dict
+    source_id: UUID | None
+    acquired_at: datetime
+    outgoing: list[UUID]
+    incoming: list[UUID]

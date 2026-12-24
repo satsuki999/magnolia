@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magnolia CLI — Terminal</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --panel: #12121a;
+      --panel-2: #181822;
+      --line: #2a2a38;
+      --ink: #f4f1ea;
+      --muted: #9b97a8;
+      --lav: #c4b5fd;
+      --lav-2: #8b7cf7;
+      --pink: #f0abcb;
+      --ok: #b7e0c2;
+      --bad: #f0a0b4;
+      --prompt: #ddd6fe;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(139, 124, 247, 0.16), transparent 55%),
+        radial-gradient(900px 400px at 100% 0%, rgba(240, 171, 203, 0.08), transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    }
+    .app {
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 12, 18, 0.86);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+    }
+    .mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0 18%, transparent 19%),
+        conic-gradient(from 20deg, #f9a8d4, #c4b5fd, #f9a8d4, #fda4af, #f9a8d4);
+      box-shadow: 0 0 18px rgba(196, 181, 253, 0.35);
+    }
+    .meta { color: var(--muted); font-size: 12px; }
+    .badge {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--lav);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 16px;
+      padding: 16px;
+      min-height: 0;
+    }
+    .window, aside {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      min-height: 0;
+    }
+    .window {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i {
+      width: 10px; height: 10px; border-radius: 50%; display: block;
+    }
+    .dots i:nth-child(1) { background: #fb7185; }
+    .dots i:nth-child(2) { background: #fbbf24; }
+    .dots i:nth-child(3) { background: #34d399; }
+    #screen {
+      margin: 0;
+      padding: 16px 16px 8px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font: 13px/1.5 "JetBrainsMono Nerd Font", "Cascadia Code", Consolas, monospace;
+      min-height: 420px;
+    }
+    .line { margin: 0 0 8px; }
+    .cmd { color: var(--prompt); }
+    .ok { color: var(--ink); }
+    .err { color: var(--bad); }
+    .hint { color: var(--muted); }
+    form {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      background: #0e0e15;
+    }
+    .ps {
+      color: var(--lav);
+      font: 13px/1 "JetBrainsMono Nerd Font", Consolas, monospace;
+      padding-left: 4px;
+    }
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #09090e;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: 13px/1.4 "JetBrainsMono Nerd Font", Consolas, monospace;
+      outline: none;
+    }
+    input:focus { border-color: var(--lav-2); box-shadow: 0 0 0 3px rgba(139, 124, 247, 0.18); }
+    button {
+      border: 0;
+      background: var(--lav);
+      color: #1a1330;
+      font-weight: 650;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.05); }
+    aside { padding: 14px; overflow: auto; }
+    aside h2 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    aside p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .tool {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .tool strong {
+      display: block;
+      color: var(--lav);
+      font: 12px/1.4 "JetBrainsMono Nerd Font", Consolas, monospace;
+    }
+    .tool span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .tool:hover { border-color: var(--lav-2); }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      aside { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span> MAGNOLIA</div>
+      <div class="meta" id="meta">Terminal local · CLI 1.0.0</div>
+      <div class="badge">scoped commands only</div>
+    </header>
+    <main>
+      <section class="window" aria-label="Terminal Magnolia">
+        <div class="titlebar">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>magnolia — local console</span>
+        </div>
+        <pre id="screen" tabindex="0"></pre>
+        <form id="form">
+          <label class="ps" for="cmd">magnolia $</label>
+          <input id="cmd" name="cmd" autocomplete="off" spellcheck="false" placeholder="help" autofocus>
+          <button type="submit">Run</button>
+        </form>
+      </section>
+      <aside>
+        <h2>Commandes</h2>
+        <p>Clic pour préparer. Entrée pour exécuter. Historique : ↑ ↓</p>
+        <button class="tool" type="button" data-cmd="help"><strong>help</strong><span>Liste des commandes</span></button>
+        <button class="tool" type="button" data-cmd="version"><strong>version</strong><span>Version du CLI</span></button>
+        <button class="tool" type="button" data-cmd="vault"><strong>vault</strong><span>Coffre par défaut</span></button>
+        <button class="tool" type="button" data-cmd="scan &quot;DOSSIER&quot;"><strong>scan &lt;dossier&gt;</strong><span>Cartographier les citations</span></button>
+        <button class="tool" type="button" data-cmd="export &quot;DOSSIER&quot; -o coffre.json"><strong>export &lt;dossier&gt;</strong><span>Export JSON pour Magnolia Web</span></button>
+        <button class="tool" type="button" data-cmd="search &quot;DOSSIER&quot; validation"><strong>search &lt;dossier&gt; &lt;texte&gt;</strong><span>Recherche dans les notes</span></button>
+        <button class="tool" type="button" data-cmd="hash fichier.pdf"><strong>hash &lt;fichier&gt;</strong><span>SHA-256</span></button>
+        <button class="tool" type="button" data-cmd="verify fichier.pdf EMPREINTE"><strong>verify</strong><span>Comparer une empreinte</span></button>
+        <button class="tool" type="button" data-cmd="clear"><strong>clear</strong><span>Effacer l'écran</span></button>
+      </aside>
+    </main>
+  </div>
+  <script>
+    const screen = document.getElementById("screen");
+    const form = document.getElementById("form");
+    const input = document.getElementById("cmd");
+    const meta = document.getElementById("meta");
+    const history = [];
+    let hist = -1;
+    const commands = ["help", "version", "vault", "pwd", "scan", "export", "search", "hash", "verify", "clear"];
+
+    function write(text, cls) {
+      const line = document.createElement("div");
+      line.className = "line " + (cls || "ok");
+      line.textContent = text;
+      screen.appendChild(line);
+      screen.scrollTop = screen.scrollHeight;
+    }
+
+    function banner(vault) {
+      write("Magnolia CLI terminal — local, sans shell système.", "hint");
+      write("Tape help, ou clique une commande à droite.", "hint");
+      if (vault) write("Coffre détecté : " + vault, "hint");
+    }
+
+    async function run(line) {
+      write("magnolia $ " + line, "cmd");
+      const response = await fetch("/api/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ line }),
+      });
+      const data = await response.json();
+      if (data.clear) {
+        screen.replaceChildren();
+        return;
+      }
+      write(data.output || "", data.ok ? "ok" : "err");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const line = input.value.trim();
+      if (!line) return;
+      history.push(line);
+      hist = history.length;
+      input.value = "";
+      input.disabled = true;
+      try { await run(line); }
+      catch (error) { write(String(error), "err"); }
+      input.disabled = false;
+      input.focus();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (!history.length) return;
+        hist = Math.max(0, hist - 1);
+        input.value = history[hist] || "";
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        hist = Math.min(history.length, hist + 1);
+        input.value = history[hist] || "";
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        const value = input.value.trim().toLowerCase();
+        const hit = commands.find((name) => name.startsWith(value));
+        if (hit) input.value = hit + (["scan", "export", "search", "hash", "verify"].includes(hit) ? " " : "");
+      } else if (event.key === "l" && event.ctrlKey) {
+        event.preventDefault();
+        screen.replaceChildren();
+      }
+    });
+
+    document.querySelectorAll(".tool").forEach((button) => {
+      button.addEventListener("click", () => {
+        input.value = button.dataset.cmd || "";
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      });
+    });
+
+    fetch("/api/meta").then((r) => r.json()).then((data) => {
+      meta.textContent = "Terminal local · CLI " + data.version + (data.vault ? " · coffre prêt" : "");
+      banner(data.vault);
+    }).catch(() => banner(""));
+  </script>
+</body>
+</html>

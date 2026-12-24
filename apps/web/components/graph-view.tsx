@@ -30,11 +30,13 @@ export function GraphView({ data, selectedId, editable, onSelect, onMove }: Prop
       settings: {
         enableNodeDrag: editable,
         enableEdgeEvents: true,
-        renderEdgeLabels: true,
+        renderEdgeLabels: data.relations.length <= 40,
         stagePadding: 60,
       },
       styles: {
         nodes: {
+          x: { attribute: "x" },
+          y: { attribute: "y" },
           labelColor: ink,
           backdropColor: surface,
           size: { whenState: "isHighlighted", then: 16, else: 11 },
@@ -59,7 +61,7 @@ export function GraphView({ data, selectedId, editable, onSelect, onMove }: Prop
       sigma.kill();
       renderer.current = null;
     };
-  }, [editable]);
+  }, [editable, data.relations.length]);
 
   useEffect(() => {
     const graph = renderer.current!.getGraph();
