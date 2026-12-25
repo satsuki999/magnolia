@@ -24,21 +24,21 @@ MAX_LINE = 4000
 MAX_OUTPUT = 200_000
 TIMEOUT = 60
 
-HELP = """Magnolia CLI 1.0 — terminal local, commandes documentées uniquement.
+HELP = """Magnolia CLI 1.0 — local terminal, documented commands only.
 
-  help                         Afficher cette aide
-  version                      Version du CLI
-  vault                        Chemin du coffre par défaut, s'il existe
-  pwd                          Dossier du CLI
-  scan <dossier> [-o fichier]  Cartographier les citations
-  export <dossier> [-o fichier] Exporter les notes vers Magnolia Web
-  search <dossier> <texte>     Rechercher du texte dans les notes
-  hash <fichier>               Calculer SHA-256
-  verify <fichier> <sha256>    Comparer une empreinte
-  clear                        Effacer l'écran
+  help                         Show this help
+  version                      CLI version
+  vault                        Default vault path, if one exists
+  pwd                          CLI folder
+  scan <folder> [-o file]      Map citations
+  export <folder> [-o file]    Export notes for Magnolia Web
+  search <folder> <text>       Search text in notes
+  hash <file>                  Compute SHA-256
+  verify <file> <sha256>       Compare a digest
+  clear                        Clear the screen
 
-Pas de shell système : dir, powershell, cmd et les pipes sont refusés.
-Les fichiers de sortie existants ne sont pas écrasés.
+No system shell: dir, powershell, cmd, and pipes are rejected.
+Existing output files are not overwritten.
 """
 
 
@@ -87,7 +87,7 @@ def split_command(line: str) -> list[str]:
             buf.append(ch)
         i += 1
     if quote:
-        raise ValueError("Guillemet non fermé.")
+        raise ValueError("Unclosed quote.")
     if buf:
         args.append("".join(buf))
     return args
@@ -98,11 +98,11 @@ def run_line(line: str) -> dict[str, object]:
     if not raw:
         return {"ok": True, "output": "", "clear": False}
     if len(raw) > MAX_LINE:
-        return {"ok": False, "output": "Commande trop longue.", "clear": False}
+        return {"ok": False, "output": "Command too long.", "clear": False}
     if any(token in raw for token in ("|", "&", ";", "`", "$(", ">", "<")):
         return {
             "ok": False,
-            "output": "Refusé : ce terminal n'exécute pas de shell système.",
+            "output": "Rejected: this terminal does not run a system shell.",
             "clear": False,
         }
     try:
@@ -131,13 +131,13 @@ def run_line(line: str) -> dict[str, object]:
         path = default_vault()
         return {
             "ok": bool(path),
-            "output": path or "Aucun coffre par défaut trouvé. Indique le dossier dans la commande.",
+            "output": path or "No default vault found. Pass the folder in the command.",
             "clear": False,
         }
     if cmd not in ALLOWED:
         return {
             "ok": False,
-            "output": f"Commande inconnue : {args[0]}\nTape help pour la liste.",
+            "output": f"Unknown command: {args[0]}\nType help for the list.",
             "clear": False,
         }
     return invoke(args)
@@ -145,7 +145,7 @@ def run_line(line: str) -> dict[str, object]:
 
 def invoke(args: list[str]) -> dict[str, object]:
     if not CLI.is_file():
-        return {"ok": False, "output": f"CLI introuvable : {CLI}", "clear": False}
+        return {"ok": False, "output": f"CLI not found: {CLI}", "clear": False}
     try:
         completed = subprocess.run(
             [sys.executable, str(CLI), *args],
@@ -158,11 +158,11 @@ def invoke(args: list[str]) -> dict[str, object]:
             shell=False,
         )
     except subprocess.TimeoutExpired:
-        return {"ok": False, "output": "Délai dépassé (60 s).", "clear": False}
+        return {"ok": False, "output": "Timed out (60 s).", "clear": False}
     output = (completed.stdout or "") + (completed.stderr or "")
     if len(output) > MAX_OUTPUT:
-        output = output[:MAX_OUTPUT] + "\n… sortie tronquée."
-    return {"ok": completed.returncode == 0, "output": output.rstrip() or "(aucune sortie)", "clear": False}
+        output = output[:MAX_OUTPUT] + "\n… output truncated."
+    return {"ok": completed.returncode == 0, "output": output.rstrip() or "(no output)", "clear": False}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -211,13 +211,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         length = int(self.headers.get("Content-Length", "0") or 0)
         if length <= 0 or length > 8000:
-            self._send(400, b'{"ok":false,"output":"requete invalide"}', "application/json")
+            self._send(400, b'{"ok":false,"output":"invalid request"}', "application/json")
             return
         try:
             data = json.loads(self.rfile.read(length).decode("utf-8"))
             line = str(data.get("line", ""))
         except (json.JSONDecodeError, UnicodeError):
-            self._send(400, b'{"ok":false,"output":"json invalide"}', "application/json")
+            self._send(400, b'{"ok":false,"output":"invalid json"}', "application/json")
             return
         result = run_line(line)
         self._send(200, json.dumps(result, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
@@ -232,21 +232,21 @@ def pick_port() -> int:
             except OSError:
                 continue
             return port
-    raise SystemExit("Aucun port local libre entre 8765 et 8784.")
+    raise SystemExit("No free local port between 8765 and 8784.")
 
 
 def main() -> None:
     if not HTML.is_file() or not CLI.is_file():
-        raise SystemExit("terminal.html ou magnolia.py manquant dans le dossier CLI.")
+        raise SystemExit("terminal.html or magnolia.py missing from the CLI folder.")
     port = pick_port()
     httpd = ThreadingHTTPServer((HOST, port), Handler)
     url = f"http://{HOST}:{port}/"
-    print(f"Magnolia terminal : {url}", flush=True)
+    print(f"Magnolia terminal: {url}", flush=True)
     threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\nTerminal arrêté.")
+        print("\nTerminal stopped.")
     finally:
         httpd.server_close()
 

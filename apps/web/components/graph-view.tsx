@@ -101,7 +101,7 @@ export function GraphView({ data, selectedId, editable, onSelect, onMove }: Prop
     <div
       ref={container}
       role="img"
-      aria-label={`Graphe : ${data.entities.length} entités, ${data.relations.length} relations. La liste des entités donne le même accès au clavier.`}
+      aria-label={`Graph: ${data.entities.length} entities, ${data.relations.length} relations. The entity list provides the same keyboard access.`}
       className="border-line bg-surface text-ink absolute inset-0"
     />
   );

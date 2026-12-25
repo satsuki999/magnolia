@@ -52,28 +52,28 @@ export interface CaseGraph {
 }
 
 export const STATUS_LABELS: Record<Status, string> = {
-  observed: "Observé",
-  reported: "Rapporté",
-  hypothesis: "Hypothèse",
+  observed: "Observed",
+  reported: "Reported",
+  hypothesis: "Hypothesis",
 };
 
 export const ENTITY_TYPES: Record<string, { label: string; color: string }> = {
-  person: { label: "Personne", color: "#d98fae" },
-  organization: { label: "Organisation", color: "#7fa878" },
-  domain: { label: "Domaine", color: "#a186c2" },
-  ip_address: { label: "Adresse IP", color: "#6f9fb5" },
-  email: { label: "E-mail", color: "#c9a15a" },
-  wallet: { label: "Portefeuille", color: "#c57f5b" },
+  person: { label: "Person", color: "#d98fae" },
+  organization: { label: "Organization", color: "#7fa878" },
+  domain: { label: "Domain", color: "#a186c2" },
+  ip_address: { label: "IP address", color: "#6f9fb5" },
+  email: { label: "Email", color: "#c9a15a" },
+  wallet: { label: "Wallet", color: "#c57f5b" },
   document: { label: "Document", color: "#8c9a90" },
-  location: { label: "Lieu", color: "#5fa394" },
-  pole: { label: "Pôle", color: "#e7bdcd" },
+  location: { label: "Location", color: "#5fa394" },
+  pole: { label: "Pole", color: "#e7bdcd" },
   note: { label: "Note", color: "#a9c3a4" },
-  annex: { label: "Annexe", color: "#bfaad4" },
+  annex: { label: "Annex", color: "#bfaad4" },
 };
 
 export const POLE_LABELS: Record<string, string> = {
   home: "Second brain",
-  moc: "Cartes thématiques",
+  moc: "Thematic maps",
   quanty: "Quanty",
   final_boss: "FINAL BOSS",
   fiscalisto: "Fiscalisto / Banquisto",
@@ -145,7 +145,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
     },
     body: body === undefined ? undefined : JSON.stringify(body),
   }).catch(() => {
-    throw new ApiError(0, "Serveur injoignable");
+    throw new ApiError(0, "Server unreachable");
   });
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => null);
@@ -156,12 +156,12 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
       typeof detail === "string"
         ? detail
         : Array.isArray(detail)
-          ? "Certains champs sont invalides"
-          : `Erreur du serveur (${response.status})`,
+          ? "Some fields are invalid"
+          : `Server error (${response.status})`,
     );
   }
   return data as T;
 }
 
 export const messageOf = (error: unknown) =>
-  error instanceof Error ? error.message : "Erreur inattendue";
+  error instanceof Error ? error.message : "Unexpected error";

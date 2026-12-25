@@ -17,7 +17,7 @@ export default function Home() {
   }, []);
 
   if (error) return <p role="alert" className="text-pink p-8">{error}</p>;
-  if (me === undefined) return <p className="text-muted p-8">Chargement…</p>;
+  if (me === undefined) return <p className="text-muted p-8">Loading…</p>;
   if (me === null) return <AuthForm onDone={setMe} />;
   return <CaseList me={me} onLogout={() => setMe(null)} />;
 }

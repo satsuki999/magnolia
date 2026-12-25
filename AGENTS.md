@@ -22,7 +22,7 @@ Prefer a single integration session to coordinate shared schema, contracts and m
 
 ## Product and interface
 
-MAGNOLIA is a Linux-like modular workstation for authorized investigation, not a copy of Maltego. It should feel like a smooth premium developer tool with a simple learning curve. French-first UI; keep the architecture localization-ready.
+MAGNOLIA is a Linux-like modular workstation for authorized investigation, not a copy of Maltego. It should feel like a smooth premium developer tool with a simple learning curve. English UI; keep the architecture localization-ready.
 
 Design tokens: forest background #111916; surfaces #1B2620; sage #A9C3A4; magnolia white #F5F1E9; pale pink #E7BDCD; lavender #BFAAD4; borders #34443A.
 

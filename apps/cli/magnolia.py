@@ -32,7 +32,7 @@ def key(value):
 def read_vault(root):
     root = Path(root).expanduser().resolve(strict=True)
     if not root.is_dir():
-        raise ValueError("Le chemin doit être un dossier.")
+        raise ValueError("The path must be a folder.")
     notes, skipped, total = [], [], 0
     for directory, dirs, files in os.walk(root, followlinks=False):
         dirs[:] = sorted(d for d in dirs if not d.startswith(".") and not (Path(directory) / d).is_symlink())
@@ -117,26 +117,26 @@ def write_json(data, output):
     if output:
         with Path(output).expanduser().open("x", encoding="utf-8") as file:
             file.write(content)
-        print(f"Rapport écrit : {output}", file=sys.stderr)
+        print(f"Report written: {output}", file=sys.stderr)
     else:
         print(content)
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="magnolia", description="Magnolia CLI — analyse locale de coffres Markdown, sans réseau.")
+    parser = argparse.ArgumentParser(prog="magnolia", description="Magnolia CLI — local Markdown vault analysis, no network.")
     parser.add_argument("--version", action="version", version=VERSION)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("scan", "export"):
-        sub = commands.add_parser(name, help="Cartographier les citations" if name == "scan" else "Exporter les notes vers Magnolia Web")
+        sub = commands.add_parser(name, help="Map citations" if name == "scan" else "Export notes for Magnolia Web")
         sub.add_argument("folder")
-        sub.add_argument("-o", "--output", help="Nouveau fichier JSON (sans écrasement)")
-    search = commands.add_parser("search", help="Rechercher du texte dans les notes")
+        sub.add_argument("-o", "--output", help="New JSON file (no overwrite)")
+    search = commands.add_parser("search", help="Search text in notes")
     search.add_argument("folder")
     search.add_argument("query")
     search.add_argument("--limit", type=int, default=30)
-    hashing = commands.add_parser("hash", help="Calculer SHA-256")
+    hashing = commands.add_parser("hash", help="Compute SHA-256")
     hashing.add_argument("file")
-    verify = commands.add_parser("verify", help="Comparer SHA-256 à une empreinte connue")
+    verify = commands.add_parser("verify", help="Compare SHA-256 to a known digest")
     verify.add_argument("file")
     verify.add_argument("sha256")
     args = parser.parse_args(argv)
@@ -145,9 +145,9 @@ def main(argv=None):
             print(digest(args.file))
         elif args.command == "verify":
             if not re.fullmatch(r"[a-fA-F0-9]{64}", args.sha256):
-                raise ValueError("Empreinte SHA-256 invalide.")
+                raise ValueError("Invalid SHA-256 digest.")
             equal = digest(args.file) == args.sha256.lower()
-            print("Empreinte conforme" if equal else "Empreinte différente")
+            print("Digest matches" if equal else "Digest differs")
             return 0 if equal else 1
         else:
             notes, skipped = read_vault(args.folder)
@@ -158,7 +158,7 @@ def main(argv=None):
                             "name": Path(args.folder).resolve().name, "notes": notes, "skipped": skipped}, args.output)
             else:
                 if not args.query.strip() or not 1 <= args.limit <= 1000:
-                    raise ValueError("Requête non vide et limite de 1 à 1000 requises.")
+                    raise ValueError("A non-empty query and a limit from 1 to 1000 are required.")
                 matches = []
                 for note in notes:
                     for number, line in enumerate(note["body"].splitlines(), 1):
@@ -171,7 +171,7 @@ def main(argv=None):
                 write_json({"matches": matches, "skipped": skipped}, None)
         return 0
     except (OSError, ValueError) as error:
-        print(f"Erreur : {error}", file=sys.stderr)
+        print(f"Error: {error}", file=sys.stderr)
         return 2
 
 

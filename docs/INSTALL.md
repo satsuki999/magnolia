@@ -109,7 +109,7 @@ npm run dev
 
 Open [http://127.0.0.1:3100](http://127.0.0.1:3100).
 
-Create an account (email, password of at least 12 characters, organization name). Then create a case, or **Importer le coffre** if `MAGNOLIA_VAULT_PATH` points at a readable folder.
+Create an account (email, password of at least 12 characters, organization name). Then create a case, or **Import all knowledge** if `MAGNOLIA_VAULT_PATH` points at a readable folder.
 
 The UI proxies `/api` to `MAGNOLIA_API_URL` (default `http://127.0.0.1:8100`).
 
@@ -201,7 +201,7 @@ API tests recreate the schema of the disposable `magnolia_test` database on the 
 | `MAGNOLIA_DB_PASSWORD` missing on `compose up` | `.env` missing or empty | copy `.env.example`, set the password |
 | API: PostgreSQL connection error | container stopped, or password differs between `.env` and the existing volume | `docker compose up -d`; if the password changed after first start, the volume still has the old one |
 | `/api/health` fails | migrations not applied | `alembic upgrade head` in `apps/api` |
-| Web: “Serveur injoignable” | API stopped, or port 8100 taken | restart uvicorn; check `MAGNOLIA_API_URL` |
+| Web: “Server unreachable” | API stopped, or port 8100 taken | restart uvicorn; check `MAGNOLIA_API_URL` |
 | Vault import unavailable | `MAGNOLIA_VAULT_PATH` empty or folder missing | fix the path, restart the API |
 | `magnolia` not found | PATH not reloaded | reopen the terminal, or run `.\apps\cli\magnolia.cmd` |
 | Python 3.8+ is required | `py` / `python` not on PATH | install Python, enable “Add to PATH” |

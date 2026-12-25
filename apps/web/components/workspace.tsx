@@ -71,8 +71,8 @@ export function Workspace({ caseId }: { caseId: string }) {
   if (!me || !info || !graph) {
     return (
       <main className="space-y-4 p-8">
-        {error ? <p role="alert" className="text-pink">{error}</p> : <p className="text-muted">Chargement…</p>}
-        <Link href="/" className="text-lavender underline">Retour aux dossiers</Link>
+        {error ? <p role="alert" className="text-pink">{error}</p> : <p className="text-muted">Loading…</p>}
+        <Link href="/" className="text-lavender underline">Back to cases</Link>
       </main>
     );
   }
@@ -126,18 +126,18 @@ export function Workspace({ caseId }: { caseId: string }) {
   return (
     <div className="flex min-h-dvh flex-col md:h-dvh">
       <header className="border-line flex items-center gap-4 border-b px-4 py-3">
-        <Link href="/" className="text-muted hover:text-ink">Dossiers</Link>
+        <Link href="/" className="text-muted hover:text-ink">Cases</Link>
         <h1 className="min-w-0 flex-1 truncate font-semibold">{info.title}</h1>
         <div className="flex gap-2">
           <button onClick={() => setPane("graph")} aria-pressed={pane === "graph"} className="btn aria-pressed:border-sage">
-            Graphe
+            Graph
           </button>
           <button onClick={() => setPane("brain")} aria-pressed={pane === "brain"} className="btn aria-pressed:border-sage">
-            Cerveau
+            Brain
           </button>
         </div>
         <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="btn">
-          {theme === "dark" ? "Thème clair" : "Thème sombre"}
+          {theme === "dark" ? "Light theme" : "Dark theme"}
         </button>
       </header>
       {error && <p role="alert" className="text-pink border-line border-b px-4 py-2">{error}</p>}
@@ -151,27 +151,27 @@ export function Workspace({ caseId }: { caseId: string }) {
         />
       ) : (
       <div className="grid flex-1 md:min-h-0 md:grid-cols-[17rem_1fr_20rem]">
-        <aside className="border-line space-y-5 overflow-y-auto border-r p-4" aria-label="Entités et sources">
+        <aside className="border-line space-y-5 overflow-y-auto border-r p-4" aria-label="Entities and sources">
           {editable && (
             <form onSubmit={(event) => submit(event, addEntity)} className="space-y-2">
-              <h2 className="font-semibold">Nouvelle entité</h2>
-              <input name="label" required maxLength={300} aria-label="Nom" placeholder="Nom" className="field" />
+              <h2 className="font-semibold">New entity</h2>
+              <input name="label" required maxLength={300} aria-label="Name" placeholder="Name" className="field" />
               <select name="type" aria-label="Type" className="field">
                 {Object.entries(ENTITY_TYPES).map(([type, { label }]) => (
                   <option key={type} value={type}>{label}</option>
                 ))}
               </select>
-              <button className="btn btn-primary w-full">Ajouter</button>
+              <button className="btn btn-primary w-full">Add</button>
             </form>
           )}
           <section className="space-y-2">
-            <h2 className="font-semibold">Entités ({graph.entities.length})</h2>
+            <h2 className="font-semibold">Entities ({graph.entities.length})</h2>
             <input
               type="search"
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
-              aria-label="Filtrer les entités"
-              placeholder="Filtrer"
+              aria-label="Filter entities"
+              placeholder="Filter"
               className="field"
             />
             <ul>
@@ -200,9 +200,9 @@ export function Workspace({ caseId }: { caseId: string }) {
             </ul>
             {editable && (
               <form onSubmit={(event) => submit(event, addSource)} className="space-y-2">
-                <input name="title" required maxLength={300} aria-label="Titre de la source" placeholder="Titre de la source" className="field" />
-                <input name="url" type="url" aria-label="Adresse web de la source" placeholder="https://… (facultatif)" className="field" />
-                <button className="btn w-full">Ajouter la source</button>
+                <input name="title" required maxLength={300} aria-label="Source title" placeholder="Source title" className="field" />
+                <input name="url" type="url" aria-label="Source web address" placeholder="https://… (optional)" className="field" />
+                <button className="btn w-full">Add source</button>
               </form>
             )}
           </section>
@@ -219,12 +219,12 @@ export function Workspace({ caseId }: { caseId: string }) {
           />
           {graph.entities.length === 0 && (
             <p className="text-muted pointer-events-none absolute inset-0 grid place-items-center">
-              Ajoutez une première entité pour commencer le graphe.
+              Add a first entity to start the graph.
             </p>
           )}
         </main>
 
-        <aside className="border-line overflow-y-auto border-l p-4" aria-label="Inspecteur">
+        <aside className="border-line overflow-y-auto border-l p-4" aria-label="Inspector">
           {selected ? (
             <Inspector
               key={`${selected.id}:${selected.version}`}
@@ -263,7 +263,7 @@ export function Workspace({ caseId }: { caseId: string }) {
               }
             />
           ) : (
-            <p className="text-muted">Sélectionnez une entité ou une relation.</p>
+            <p className="text-muted">Select an entity or a relation.</p>
           )}
         </aside>
       </div>

@@ -46,7 +46,7 @@ def hash_token(token: str) -> str:
 def require_csrf_header(x_magnolia_client: Annotated[str | None, Header()] = None) -> None:
     """Un site tiers ne peut envoyer cet en-tête sans préflight CORS, que l'API n'accorde pas."""
     if x_magnolia_client != "web":
-        raise HTTPException(403, "En-tête X-Magnolia-Client manquant")
+        raise HTTPException(403, "Missing X-Magnolia-Client header")
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,7 +61,7 @@ def get_context(
     db: Db, magnolia_session: Annotated[str | None, Cookie(alias=COOKIE)] = None
 ) -> Context:
     if magnolia_session is None:
-        raise HTTPException(401, "Connexion requise")
+        raise HTTPException(401, "Sign-in required")
     row = db.execute(
         select(User.id, AuthSession.org_id, User.email, Membership.role)
         .join(User, User.id == AuthSession.user_id)
@@ -75,7 +75,7 @@ def get_context(
         )
     ).one_or_none()
     if row is None:
-        raise HTTPException(401, "Session expirée")
+        raise HTTPException(401, "Session expired")
     return Context(*row)
 
 
@@ -84,13 +84,13 @@ Reader = Annotated[Context, Depends(get_context)]
 
 def _writer(ctx: Reader) -> Context:
     if ctx.role == "viewer":
-        raise HTTPException(403, "Accès en lecture seule")
+        raise HTTPException(403, "Read-only access")
     return ctx
 
 
 def _owner(ctx: Reader) -> Context:
     if ctx.role != "owner":
-        raise HTTPException(403, "Réservé au propriétaire de l'organisation")
+        raise HTTPException(403, "Reserved for the organization owner")
     return ctx
 
 

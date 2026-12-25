@@ -63,7 +63,7 @@ CLI:
 
 ## Status
 
-Active development. The web UI is in French. Demo records in the test vault are fictional.
+Active development. Demo records in the test vault are fictional.
 
 ## Use
 

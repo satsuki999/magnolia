@@ -9,5 +9,5 @@ if errorlevel 1 goto missing
 python "%~dp0magnolia.py" %*
 exit /b %errorlevel%
 :missing
-echo Python 3.8+ est requis.
+echo Python 3.8+ is required.
 exit /b 1

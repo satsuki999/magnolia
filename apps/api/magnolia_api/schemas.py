@@ -122,7 +122,7 @@ class ClaimPatch(In):
     @classmethod
     def _no_null(cls, value, info):
         if value is None and info.field_name != "source_id":
-            raise ValueError("null non accepté")
+            raise ValueError("null is not accepted")
         return value
 
 

@@ -24,13 +24,13 @@ from .models import AuditEvent, Case, Document, Entity, Relation, Source
 TEXT_SUFFIXES = {".md", ".txt", ".csv", ".json", ".py", ".html", ".out", ".base", ".canvas"}
 SKIP_DIRS = {".obsidian", ".git", "__pycache__", "node_modules"}
 MAX_BYTES = 1_000_000
-SOURCE_TITLE = "Coffre Obsidian — 2027 Tel Aviv"
+SOURCE_TITLE = "Obsidian vault — 2027 Tel Aviv"
 CASE_TITLE = "2027 Tel Aviv — Second Brain"
 WIKI_LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 HEADING = re.compile(r"^#\s+(.+)$", re.MULTILINE)
 
 POLES = {
-    "00-MOC": ("moc", "Cartes thématiques"),
+    "00-MOC": ("moc", "Thematic maps"),
     "01-quanty": ("quanty", "Quanty"),
     "02-final-boss": ("final_boss", "FINAL BOSS"),
     "03-fiscalisto": ("fiscalisto", "Fiscalisto / Banquisto"),
@@ -356,7 +356,7 @@ def ensure_brain_case(db: Session, org_id: UUID, user_id: UUID) -> Case:
         org_id=org_id,
         created_by=user_id,
         title=CASE_TITLE,
-        description="Connaissances importées du coffre Obsidian 2027 Tel Aviv.",
+        description="Knowledge imported from the 2027 Tel Aviv Obsidian vault.",
     )
     db.add(case)
     db.flush()

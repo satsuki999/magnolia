@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -194,7 +194,7 @@
   <div class="app">
     <header>
       <div class="brand"><span class="mark" aria-hidden="true"></span> MAGNOLIA</div>
-      <div class="meta" id="meta">Terminal local · CLI 1.0.0</div>
+      <div class="meta" id="meta">Local terminal · CLI 1.0.0</div>
       <div class="badge">scoped commands only</div>
     </header>
     <main>
@@ -211,17 +211,17 @@
         </form>
       </section>
       <aside>
-        <h2>Commandes</h2>
-        <p>Clic pour préparer. Entrée pour exécuter. Historique : ↑ ↓</p>
-        <button class="tool" type="button" data-cmd="help"><strong>help</strong><span>Liste des commandes</span></button>
-        <button class="tool" type="button" data-cmd="version"><strong>version</strong><span>Version du CLI</span></button>
-        <button class="tool" type="button" data-cmd="vault"><strong>vault</strong><span>Coffre par défaut</span></button>
-        <button class="tool" type="button" data-cmd="scan &quot;DOSSIER&quot;"><strong>scan &lt;dossier&gt;</strong><span>Cartographier les citations</span></button>
-        <button class="tool" type="button" data-cmd="export &quot;DOSSIER&quot; -o coffre.json"><strong>export &lt;dossier&gt;</strong><span>Export JSON pour Magnolia Web</span></button>
-        <button class="tool" type="button" data-cmd="search &quot;DOSSIER&quot; validation"><strong>search &lt;dossier&gt; &lt;texte&gt;</strong><span>Recherche dans les notes</span></button>
-        <button class="tool" type="button" data-cmd="hash fichier.pdf"><strong>hash &lt;fichier&gt;</strong><span>SHA-256</span></button>
-        <button class="tool" type="button" data-cmd="verify fichier.pdf EMPREINTE"><strong>verify</strong><span>Comparer une empreinte</span></button>
-        <button class="tool" type="button" data-cmd="clear"><strong>clear</strong><span>Effacer l'écran</span></button>
+        <h2>Commands</h2>
+        <p>Click to fill. Enter to run. History: ↑ ↓</p>
+        <button class="tool" type="button" data-cmd="help"><strong>help</strong><span>List commands</span></button>
+        <button class="tool" type="button" data-cmd="version"><strong>version</strong><span>CLI version</span></button>
+        <button class="tool" type="button" data-cmd="vault"><strong>vault</strong><span>Default vault</span></button>
+        <button class="tool" type="button" data-cmd="scan &quot;FOLDER&quot;"><strong>scan &lt;folder&gt;</strong><span>Map citations</span></button>
+        <button class="tool" type="button" data-cmd="export &quot;FOLDER&quot; -o vault.json"><strong>export &lt;folder&gt;</strong><span>JSON export for Magnolia Web</span></button>
+        <button class="tool" type="button" data-cmd="search &quot;FOLDER&quot; validation"><strong>search &lt;folder&gt; &lt;text&gt;</strong><span>Search notes</span></button>
+        <button class="tool" type="button" data-cmd="hash file.pdf"><strong>hash &lt;file&gt;</strong><span>SHA-256</span></button>
+        <button class="tool" type="button" data-cmd="verify file.pdf DIGEST"><strong>verify</strong><span>Compare a digest</span></button>
+        <button class="tool" type="button" data-cmd="clear"><strong>clear</strong><span>Clear the screen</span></button>
       </aside>
     </main>
   </div>
@@ -243,9 +243,9 @@
     }
 
     function banner(vault) {
-      write("Magnolia CLI terminal — local, sans shell système.", "hint");
-      write("Tape help, ou clique une commande à droite.", "hint");
-      if (vault) write("Coffre détecté : " + vault, "hint");
+      write("Magnolia CLI terminal — local, no system shell.", "hint");
+      write("Type help, or click a command on the right.", "hint");
+      if (vault) write("Vault detected: " + vault, "hint");
     }
 
     async function run(line) {
@@ -307,7 +307,7 @@
     });
 
     fetch("/api/meta").then((r) => r.json()).then((data) => {
-      meta.textContent = "Terminal local · CLI " + data.version + (data.vault ? " · coffre prêt" : "");
+      meta.textContent = "Local terminal · CLI " + data.version + (data.vault ? " · vault ready" : "");
       banner(data.vault);
     }).catch(() => banner(""));
   </script>

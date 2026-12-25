@@ -68,10 +68,10 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
   return (
     <main className="mx-auto max-w-3xl space-y-6 p-6">
       <header className="flex items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold tracking-wide">Dossiers</h1>
+        <h1 className="text-xl font-semibold tracking-wide">Cases</h1>
         <div className="flex items-center gap-3">
           <span className="text-muted hidden sm:inline">{me.email}</span>
-          <button onClick={logout} className="btn">Se déconnecter</button>
+          <button onClick={logout} className="btn">Sign out</button>
         </div>
       </header>
 
@@ -79,18 +79,18 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
         <section className="panel space-y-2 p-4">
           <h2 className="font-semibold">Second brain</h2>
           <p className="text-muted">
-            {vault.files} fichiers du coffre Obsidian sont prêts à être importés dans un dossier.
+            {vault.files} Obsidian vault files are ready to import into a case.
           </p>
           <button onClick={() => void importBrain()} disabled={busy} className="btn btn-primary">
-            {busy ? "Import en cours…" : "Importer toutes les connaissances"}
+            {busy ? "Importing…" : "Import all knowledge"}
           </button>
         </section>
       )}
       {vault && !vault.available && (
         <p className="text-muted">
           {vault.configured
-            ? "Le coffre Obsidian est configuré mais introuvable sur le disque."
-            : "Aucun coffre Obsidian configuré (MAGNOLIA_VAULT_PATH)."}
+            ? "The Obsidian vault is configured but was not found on disk."
+            : "No Obsidian vault configured (MAGNOLIA_VAULT_PATH)."}
         </p>
       )}
 
@@ -100,17 +100,17 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
             name="title"
             required
             maxLength={200}
-            aria-label="Titre du nouveau dossier"
-            placeholder="Titre du nouveau dossier"
+            aria-label="New case title"
+            placeholder="New case title"
             className="field"
           />
-          <button className="btn btn-primary shrink-0">Créer</button>
+          <button className="btn btn-primary shrink-0">Create</button>
         </form>
       )}
 
       {error && <p role="alert" className="text-pink">{error}</p>}
-      {!cases && !error && <p className="text-muted">Chargement…</p>}
-      {cases?.length === 0 && <p className="text-muted">Aucun dossier pour l'instant.</p>}
+      {!cases && !error && <p className="text-muted">Loading…</p>}
+      {cases?.length === 0 && <p className="text-muted">No cases yet.</p>}
       <ul className="space-y-2">
         {cases?.map((item) => (
           <li key={item.id}>
@@ -120,14 +120,14 @@ export function CaseList({ me, onLogout }: { me: Me; onLogout: () => void }) {
             >
               <span className="font-medium">{item.title}</span>
               <time dateTime={item.created_at} className="text-muted shrink-0">
-                {new Date(item.created_at).toLocaleDateString("fr-FR")}
+                {new Date(item.created_at).toLocaleDateString("en-US")}
               </time>
             </Link>
           </li>
         ))}
       </ul>
       {cases && cases.length < total && (
-        <button onClick={() => load(cases.length)} className="btn">Afficher la suite</button>
+        <button onClick={() => load(cases.length)} className="btn">Show more</button>
       )}
     </main>
   );

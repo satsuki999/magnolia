@@ -18,7 +18,7 @@ app.include_router(knowledge_routes.router, prefix="/api", dependencies=guarded)
 def integrity_error(_: Request, __: IntegrityError) -> JSONResponse:
     """Référence hors du dossier, ou fait observé/rapporté sans source : refusé par PostgreSQL."""
     return JSONResponse(
-        {"detail": "Référence absente de ce dossier, ou source manquante pour ce statut"}, 422
+        {"detail": "Reference missing from this case, or source missing for this status"}, 422
     )
 
 

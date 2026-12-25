@@ -33,7 +33,7 @@ def _audit(db: Session, ctx: Context, action: str, subject: UUID) -> None:
 def _case(db: Session, ctx: Context, case_id: UUID) -> Case:
     case = db.scalar(select(Case).where(Case.org_id == ctx.org_id, Case.id == case_id))
     if case is None:
-        raise HTTPException(404, "Dossier introuvable")
+        raise HTTPException(404, "Case not found")
     return case
 
 
@@ -46,7 +46,7 @@ def _locked[T: (Entity, Relation)](
         .with_for_update()
     )
     if item is None:
-        raise HTTPException(404, "Élément introuvable")
+        raise HTTPException(404, "Item not found")
     return item
 
 
@@ -67,7 +67,7 @@ def _update[T: (Entity, Relation)](
 ) -> T:
     item = _locked(db, ctx, model, case_id, item_id)
     if item.version != body.version:
-        raise HTTPException(409, "Modifié entre-temps : rechargez avant d'enregistrer")
+        raise HTTPException(409, "Changed in the meantime: reload before saving")
     for name, value in body.model_dump(exclude_unset=True, exclude={"version"}).items():
         setattr(item, name, value)
     item.version += 1

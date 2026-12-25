@@ -54,16 +54,16 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
       <form onSubmit={save}>
         <fieldset disabled={!editable} className="space-y-3">
           <legend className="mb-3 font-semibold">
-            {isEntity ? "Entité" : `${nameOf(item.from_id)} → ${nameOf(item.to_id)}`}
+            {isEntity ? "Entity" : `${nameOf(item.from_id)} → ${nameOf(item.to_id)}`}
           </legend>
           {onOpenNote && (
             <button type="button" onClick={onOpenNote} className="btn w-full">
-              Ouvrir la note
+              Open note
             </button>
           )}
           {isEntity && (
             <label className="block">
-              <span className="label">Nom</span>
+              <span className="label">Name</span>
               <input name="label" required maxLength={300} defaultValue={item.label} className="field" />
             </label>
           )}
@@ -81,7 +81,7 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
             )}
           </label>
           <label className="block">
-            <span className="label">Statut</span>
+            <span className="label">Status</span>
             <select
               value={status}
               onChange={(event) => setStatus(event.target.value as Status)}
@@ -94,7 +94,7 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
           </label>
           <label className="block">
             <span className="label">
-              Source{status !== "hypothesis" && " (obligatoire pour ce statut)"}
+              Source{status !== "hypothesis" && " (required for this status)"}
             </span>
             <select
               name="source_id"
@@ -102,7 +102,7 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
               defaultValue={item.source_id ?? ""}
               className="field"
             >
-              <option value="">Aucune</option>
+              <option value="">None</option>
               {sources.map(({ id, title }) => (
                 <option key={id} value={id}>{title}</option>
               ))}
@@ -110,19 +110,19 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
           </label>
           {source && (
             <p className="text-muted text-xs">
-              Relevée le {new Date(source.acquired_at).toLocaleString("fr-FR")}
+              Collected on {new Date(source.acquired_at).toLocaleString("en-US")}
               {source.url && (
                 <>
                   {" · "}
                   <a href={source.url} target="_blank" rel="noreferrer" className="text-lavender underline">
-                    Ouvrir la source
+                    Open source
                   </a>
                 </>
               )}
             </p>
           )}
           <label className="block">
-            <span className="label">Confiance (0 à 100)</span>
+            <span className="label">Confidence (0 to 100)</span>
             <input
               name="confidence"
               type="number"
@@ -134,7 +134,7 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
             />
           </label>
           <label className="block">
-            <span className="label">Étiquettes, séparées par des virgules</span>
+            <span className="label">Tags, comma-separated</span>
             <input name="tags" defaultValue={item.tags.join(", ")} className="field" />
           </label>
           <label className="block">
@@ -143,14 +143,14 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
           </label>
           {editable && (
             <div className="flex gap-2">
-              <button className="btn btn-primary">Enregistrer</button>
+              <button className="btn btn-primary">Save</button>
               <button
                 type="button"
                 onClick={() => (confirming ? void onDelete() : setConfirming(true))}
                 onBlur={() => setConfirming(false)}
                 className="btn text-pink"
               >
-                {confirming ? "Confirmer la suppression" : "Supprimer"}
+                {confirming ? "Confirm deletion" : "Delete"}
               </button>
             </div>
           )}
@@ -159,14 +159,14 @@ export function Inspector({ item, entities, sources, editable, onSave, onDelete,
 
       {isEntity && editable && entities.length > 1 && (
         <form onSubmit={link} className="border-line space-y-3 border-t pt-4">
-          <h3 className="font-semibold">Relier à</h3>
-          <select name="to" aria-label="Entité à relier" className="field">
+          <h3 className="font-semibold">Link to</h3>
+          <select name="to" aria-label="Entity to link" className="field">
             {entities.filter(({ id }) => id !== item.id).map(({ id, label }) => (
               <option key={id} value={id}>{label}</option>
             ))}
           </select>
-          <RelationType defaultValue="lie_a" />
-          <button className="btn">Créer la relation</button>
+          <RelationType defaultValue="related_to" />
+          <button className="btn">Create relation</button>
         </form>
       )}
     </div>
@@ -179,8 +179,8 @@ function RelationType({ defaultValue }: { defaultValue: string }) {
       name="type"
       required
       pattern="[a-z][a-z0-9_]{0,63}"
-      title="Minuscules sans accent, chiffres et _ (ex. travaille_pour)"
-      aria-label="Type de relation"
+      title="Lowercase letters, digits, and _ (e.g. works_for)"
+      aria-label="Relation type"
       defaultValue={defaultValue}
       className="field"
     />

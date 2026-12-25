@@ -47,14 +47,14 @@ def _open_session(db: Session, response: Response, user_id: UUID, org_id: UUID) 
 @router.post("/register", status_code=201)
 def register(body: RegisterIn, response: Response, db: Db) -> MeOut:
     if not get_settings().allow_registration:
-        raise HTTPException(403, "La création de compte est fermée")
+        raise HTTPException(403, "Account creation is closed")
     user = User(email=body.email, password_hash=hash_password(body.password))
     org = Organization(name=body.organization)
     db.add_all([user, org])
     try:
         db.flush()
     except IntegrityError:
-        raise HTTPException(409, "Un compte existe déjà avec cet e-mail") from None
+        raise HTTPException(409, "An account already exists with this email") from None
     db.add(Membership(org_id=org.id, user_id=user.id, role="owner"))
     db.flush()
     db.add(AuditEvent(org_id=org.id, user_id=user.id, action="auth.registered", subject=user.email))
@@ -77,19 +77,19 @@ def login(body: LoginIn, response: Response, db: Db) -> MeOut:
         )
     )
     if failures >= settings.login_max_failures:
-        raise HTTPException(429, "Trop d'essais. Réessayez dans quelques minutes.")
+        raise HTTPException(429, "Too many attempts. Try again in a few minutes.")
 
     user = db.scalar(select(User).where(User.email == body.email))
     if not verify_password(user.password_hash if user else None, body.password):
         db.add(AuditEvent(action="auth.login_failed", subject=body.email))
         db.commit()
-        raise HTTPException(401, "E-mail ou mot de passe incorrect")
+        raise HTTPException(401, "Incorrect email or password")
 
     membership = db.scalar(
         select(Membership).where(Membership.user_id == user.id).order_by(Membership.org_id).limit(1)
     )
     if membership is None:
-        raise HTTPException(403, "Ce compte n'appartient à aucune organisation")
+        raise HTTPException(403, "This account does not belong to any organization")
     db.add(
         AuditEvent(
             org_id=membership.org_id, user_id=user.id, action="auth.logged_in", subject=user.email

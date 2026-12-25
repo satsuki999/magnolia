@@ -72,7 +72,7 @@ export function KnowledgeView({ caseId, editable, selectedEntityId, onSelectEnti
       setError("");
       await loadList();
       setCurrent(undefined);
-      if (result.documents === 0) setError("Le coffre ne contient aucun fichier texte importable.");
+      if (result.documents === 0) setError("The vault contains no importable text files.");
     } catch (cause) {
       setError(messageOf(cause));
     } finally {
@@ -92,12 +92,12 @@ export function KnowledgeView({ caseId, editable, selectedEntityId, onSelectEnti
 
   return (
     <div className="grid min-h-0 flex-1 md:grid-cols-[18rem_1fr]">
-      <aside className="border-line space-y-4 overflow-y-auto border-r p-4" aria-label="Notes du coffre">
+      <aside className="border-line space-y-4 overflow-y-auto border-r p-4" aria-label="Vault notes">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-semibold">Cerveau</h2>
+          <h2 className="font-semibold">Brain</h2>
           {editable && (
             <button onClick={() => void importVault()} disabled={busy} className="btn">
-              {busy ? "Import…" : "Importer"}
+              {busy ? "Import…" : "Import"}
             </button>
           )}
         </div>
@@ -110,12 +110,12 @@ export function KnowledgeView({ caseId, editable, selectedEntityId, onSelectEnti
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          aria-label="Rechercher dans le coffre"
-          placeholder="Rechercher une note"
+          aria-label="Search the vault"
+          placeholder="Search a note"
           className="field"
         />
-        <select value={pole} onChange={(event) => setPole(event.target.value)} aria-label="Filtrer par pôle" className="field">
-          <option value="">Tous les pôles</option>
+        <select value={pole} onChange={(event) => setPole(event.target.value)} aria-label="Filter by pole" className="field">
+          <option value="">All poles</option>
           {Object.entries(summary?.poles ?? {}).map(([key, count]) => (
             <option key={key} value={key}>
               {POLE_LABELS[key] ?? key} ({count})
@@ -123,12 +123,12 @@ export function KnowledgeView({ caseId, editable, selectedEntityId, onSelectEnti
           ))}
         </select>
         {error && <p role="alert" className="text-pink">{error}</p>}
-        {!summary && !error && <p className="text-muted">Chargement…</p>}
+        {!summary && !error && <p className="text-muted">Loading…</p>}
         {summary?.documents === 0 && (
-          <p className="text-muted">Aucune connaissance importée. Importez le coffre Obsidian pour remplir ce dossier.</p>
+          <p className="text-muted">No knowledge imported. Import the Obsidian vault to fill this case.</p>
         )}
         {summary && summary.documents > 0 && items.length === 0 && (
-          <p className="text-muted">Aucune note ne correspond.</p>
+          <p className="text-muted">No matching notes.</p>
         )}
         <ul className="space-y-1">
           {items.map((item) => (
@@ -144,16 +144,16 @@ export function KnowledgeView({ caseId, editable, selectedEntityId, onSelectEnti
             </li>
           ))}
         </ul>
-        {total > items.length && <p className="text-muted text-xs">{total} résultats, affinez la recherche.</p>}
+        {total > items.length && <p className="text-muted text-xs">{total} results, refine the search.</p>}
       </aside>
-      <section className="overflow-y-auto p-5" aria-label="Lecture de la note">
+      <section className="overflow-y-auto p-5" aria-label="Note reader">
         {current ? (
           <div className="mx-auto max-w-3xl space-y-4">
             <header className="space-y-1">
               <p className="text-muted text-xs">{current.path}</p>
               <h2 className="text-lg font-semibold">{current.title}</h2>
               <p className="text-muted text-xs">
-                {POLE_LABELS[current.pole] ?? current.pole} · {current.kind === "note" ? "Note" : "Annexe"}
+                {POLE_LABELS[current.pole] ?? current.pole} · {current.kind === "note" ? "Note" : "Annex"}
                 {current.tags.length > 0 && ` · ${current.tags.join(", ")}`}
               </p>
             </header>
@@ -164,11 +164,11 @@ export function KnowledgeView({ caseId, editable, selectedEntityId, onSelectEnti
                 {current.body}
               </pre>
             )}
-            <Linked title="Notes citées" ids={current.outgoing} onOpen={openDocument} base={base} />
-            <Linked title="Notes qui citent celle-ci" ids={current.incoming} onOpen={openDocument} base={base} />
+            <Linked title="Cited notes" ids={current.outgoing} onOpen={openDocument} base={base} />
+            <Linked title="Notes that cite this one" ids={current.incoming} onOpen={openDocument} base={base} />
           </div>
         ) : (
-          <p className="text-muted">Sélectionnez une note pour la lire. Les liens wiki ouvrent la note cible.</p>
+          <p className="text-muted">Select a note to read it. Wiki links open the target note.</p>
         )}
       </section>
     </div>
@@ -201,7 +201,7 @@ function Linked({
         {ids.map((id) => (
           <li key={id}>
             <button onClick={() => void onOpen(id)} className="text-lavender cursor-pointer underline">
-              {labels[id] ?? "Note liée"}
+              {labels[id] ?? "Linked note"}
             </button>
           </li>
         ))}

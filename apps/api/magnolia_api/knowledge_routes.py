@@ -33,16 +33,16 @@ def _case(db, ctx, case_id: UUID) -> Case:
 
     case = db.scalar(select(Case).where(Case.org_id == ctx.org_id, Case.id == case_id))
     if case is None:
-        raise HTTPException(404, "Dossier introuvable")
+        raise HTTPException(404, "Case not found")
     return case
 
 
 def _root():
     root = vault_root()
     if get_vault_configured() and root is None:
-        raise HTTPException(503, "Coffre configuré mais introuvable sur le disque")
+        raise HTTPException(503, "Vault configured but not found on disk")
     if root is None:
-        raise HTTPException(503, "Coffre Obsidian non configuré (MAGNOLIA_VAULT_PATH)")
+        raise HTTPException(503, "Obsidian vault not configured (MAGNOLIA_VAULT_PATH)")
     return root
 
 
@@ -105,7 +105,7 @@ def resolve_case_document(
     _case(db, ctx, case_id)
     document = resolve_document(db, ctx.org_id, case_id, target)
     if document is None:
-        raise HTTPException(404, "Note introuvable")
+        raise HTTPException(404, "Note not found")
     return document
 
 
@@ -114,5 +114,5 @@ def read_document(case_id: UUID, document_id: UUID, ctx: Reader, db: Db):
     _case(db, ctx, case_id)
     document = get_document(db, ctx.org_id, case_id, document_id)
     if document is None:
-        raise HTTPException(404, "Note introuvable")
+        raise HTTPException(404, "Note not found")
     return document

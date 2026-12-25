@@ -27,16 +27,16 @@ export function AuthForm({ onDone }: { onDone: (me: Me) => void }) {
         <h1 className="text-xl font-semibold tracking-wide">MAGNOLIA</h1>
         {creating && (
           <label className="block">
-            <span className="label">Organisation</span>
+            <span className="label">Organization</span>
             <input name="organization" required maxLength={120} className="field" />
           </label>
         )}
         <label className="block">
-          <span className="label">E-mail</span>
+          <span className="label">Email</span>
           <input name="email" type="email" required autoComplete="username" className="field" />
         </label>
         <label className="block">
-          <span className="label">Mot de passe{creating && " (12 caractères minimum)"}</span>
+          <span className="label">Password{creating && " (12 characters minimum)"}</span>
           <input
             name="password"
             type="password"
@@ -48,7 +48,7 @@ export function AuthForm({ onDone }: { onDone: (me: Me) => void }) {
         </label>
         {error && <p role="alert" className="text-pink">{error}</p>}
         <button disabled={busy} className="btn btn-primary w-full">
-          {creating ? "Créer le compte" : "Se connecter"}
+          {creating ? "Create account" : "Sign in"}
         </button>
         <button
           type="button"
@@ -58,7 +58,7 @@ export function AuthForm({ onDone }: { onDone: (me: Me) => void }) {
           }}
           className="text-muted hover:text-ink w-full cursor-pointer text-xs"
         >
-          {creating ? "J'ai déjà un compte" : "Créer un compte"}
+          {creating ? "I already have an account" : "Create an account"}
         </button>
       </form>
     </main>
