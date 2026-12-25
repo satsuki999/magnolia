@@ -12,10 +12,10 @@ Public repository: [github.com/satsuki999/magnolia](https://github.com/satsuki99
 |---|---|
 | **Web** (`apps/web`) | Sign-in, cases, ROOTS graph, vault reader |
 | **API** (`apps/api`) | Auth, organization isolation, cases, graph, vault import |
-| **CLI** (`apps/cli`) | Scan, export, search, SHA-256, local terminal |
+| **CLI** (`apps/cli`) | Scan, export, search, SHA-256, public OSINT lookup, local terminal |
 | **LINEN** (`modules/linen`) | IBAN, BIC, camt.053 statements — library, no screen |
 
-OSINT, blockchain, OCR documents, company registries, agents, and the plugin arsenal are planned. They are not shipped.
+Blockchain, OCR documents, company registries, agents, and the plugin arsenal are planned. They are not shipped. Public DNS, RDAP, certificate, and HTTP lookups ship in the CLI.
 
 ## Quick start
 
@@ -35,7 +35,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e "apps/api[dev]" -e "modules/linen[dev]"
 cd apps\api
 ..\..\.venv\Scripts\python.exe -m alembic upgrade head
-..\..\.venv\Scripts\python.exe -m uvicorn magnolia_api.main:app --host 127.0.0.1 --port 8100
+..\..\.venv\Scripts\python.exe -m uvicorn magnolia_api.main:app --host 0.0.0.0 --port 8100
 ```
 
 In a second terminal:
@@ -46,7 +46,7 @@ npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3100](http://127.0.0.1:3100).
+Open [http://127.0.0.1:3100](http://127.0.0.1:3100) or `http://<this-machine-LAN-IP>:3100`.
 
 CLI:
 

@@ -89,11 +89,11 @@ Re-run after every new Alembic revision.
 Still from `apps/api`, with `.env` at the repository root:
 
 ```powershell
-..\..\.venv\Scripts\python.exe -m uvicorn magnolia_api.main:app --host 127.0.0.1 --port 8100
+..\..\.venv\Scripts\python.exe -m uvicorn magnolia_api.main:app --host 0.0.0.0 --port 8100
 ```
 
 ```bash
-../../.venv/bin/python -m uvicorn magnolia_api.main:app --host 127.0.0.1 --port 8100
+../../.venv/bin/python -m uvicorn magnolia_api.main:app --host 0.0.0.0 --port 8100
 ```
 
 Health: [http://127.0.0.1:8100/api/health](http://127.0.0.1:8100/api/health) should return `{"status":"ok"}`.
@@ -107,7 +107,7 @@ npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3100](http://127.0.0.1:3100).
+Open [http://127.0.0.1:3100](http://127.0.0.1:3100), or `http://<LAN-IP>:3100` from another device on the same network. Windows Firewall may need to allow ports 3100, 8100, and 8765.
 
 Create an account (email, password of at least 12 characters, organization name). Then create a case, or **Import all knowledge** if `MAGNOLIA_VAULT_PATH` points at a readable folder.
 
@@ -153,7 +153,7 @@ Local graphical terminal (Magnolia commands only):
 ./apps/cli/magnolia-terminal
 ```
 
-It listens on `127.0.0.1` starting at port 8765 and opens the browser. Command details: [CLI.md](CLI.md).
+It listens on all local interfaces starting at port 8765 and opens the browser. Command details: [CLI.md](CLI.md).
 
 ## 9. Verify
 

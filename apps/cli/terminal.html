@@ -194,7 +194,7 @@
   <div class="app">
     <header>
       <div class="brand"><span class="mark" aria-hidden="true"></span> MAGNOLIA</div>
-      <div class="meta" id="meta">Local terminal · CLI 1.0.0</div>
+      <div class="meta" id="meta">Local terminal · CLI 1.1.0</div>
       <div class="badge">scoped commands only</div>
     </header>
     <main>
@@ -221,6 +221,7 @@
         <button class="tool" type="button" data-cmd="search &quot;FOLDER&quot; validation"><strong>search &lt;folder&gt; &lt;text&gt;</strong><span>Search notes</span></button>
         <button class="tool" type="button" data-cmd="hash file.pdf"><strong>hash &lt;file&gt;</strong><span>SHA-256</span></button>
         <button class="tool" type="button" data-cmd="verify file.pdf DIGEST"><strong>verify</strong><span>Compare a digest</span></button>
+        <button class="tool" type="button" data-cmd="lookup example.com"><strong>lookup &lt;target&gt;</strong><span>DNS, RDAP, certificates, HTTP</span></button>
         <button class="tool" type="button" data-cmd="clear"><strong>clear</strong><span>Clear the screen</span></button>
       </aside>
     </main>
@@ -232,7 +233,7 @@
     const meta = document.getElementById("meta");
     const history = [];
     let hist = -1;
-    const commands = ["help", "version", "vault", "pwd", "scan", "export", "search", "hash", "verify", "clear"];
+    const commands = ["help", "version", "vault", "pwd", "scan", "export", "search", "hash", "verify", "lookup", "clear"];
 
     function write(text, cls) {
       const line = document.createElement("div");
@@ -291,7 +292,7 @@
         event.preventDefault();
         const value = input.value.trim().toLowerCase();
         const hit = commands.find((name) => name.startsWith(value));
-        if (hit) input.value = hit + (["scan", "export", "search", "hash", "verify"].includes(hit) ? " " : "");
+        if (hit) input.value = hit + (["scan", "export", "search", "hash", "verify", "lookup"].includes(hit) ? " " : "");
       } else if (event.key === "l" && event.ctrlKey) {
         event.preventDefault();
         screen.replaceChildren();

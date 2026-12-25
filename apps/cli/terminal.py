@@ -16,15 +16,15 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent
 CLI = ROOT / "magnolia.py"
 HTML = ROOT / "terminal.html"
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT_START = 8765
-ALLOWED = {"scan", "export", "search", "hash", "verify"}
+ALLOWED = {"scan", "export", "search", "hash", "verify", "lookup"}
 BUILTINS = {"help", "clear", "version", "pwd", "vault"}
 MAX_LINE = 4000
 MAX_OUTPUT = 200_000
 TIMEOUT = 60
 
-HELP = """Magnolia CLI 1.0 — local terminal, documented commands only.
+HELP = """Magnolia CLI 1.1 — local terminal, documented commands only.
 
   help                         Show this help
   version                      CLI version
@@ -35,11 +35,26 @@ HELP = """Magnolia CLI 1.0 — local terminal, documented commands only.
   search <folder> <text>       Search text in notes
   hash <file>                  Compute SHA-256
   verify <file> <sha256>       Compare a digest
+  lookup <target> [--mode dns|rdap|cert|http]
+                               Public OSINT: DNS, RDAP, certificates, HTTP
   clear                        Clear the screen
 
 No system shell: dir, powershell, cmd, and pipes are rejected.
 Existing output files are not overwritten.
+Lookup uses public sources only. HTTP refuses private addresses.
 """
+
+
+def local_hosts() -> set[str]:
+    hosts = {"127.0.0.1", "localhost", "[::1]"}
+    try:
+        hostname = socket.gethostname()
+        hosts.add(hostname.lower())
+        for info in socket.getaddrinfo(hostname, None, socket.AF_INET):
+            hosts.add(info[4][0])
+    except OSError:
+        pass
+    return hosts
 
 
 def default_vault() -> str:
@@ -172,8 +187,9 @@ class Handler(BaseHTTPRequestHandler):
         return
 
     def _local(self) -> bool:
-        host = self.headers.get("Host", "")
-        return host.startswith(f"{HOST}:") or host == HOST
+        host = self.headers.get("Host", "").split("%")[0]
+        name = host.rsplit(":", 1)[0].strip("[]").lower()
+        return name in local_hosts()
 
     def _send(self, code: int, body: bytes, content_type: str) -> None:
         self.send_response(code)
@@ -194,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/api/meta":
             payload = {
-                "version": "1.0.0",
+                "version": "1.1.0",
                 "cwd": str(ROOT),
                 "vault": default_vault(),
             }
@@ -240,8 +256,11 @@ def main() -> None:
         raise SystemExit("terminal.html or magnolia.py missing from the CLI folder.")
     port = pick_port()
     httpd = ThreadingHTTPServer((HOST, port), Handler)
-    url = f"http://{HOST}:{port}/"
+    url = f"http://127.0.0.1:{port}/"
     print(f"Magnolia terminal: {url}", flush=True)
+    for address in sorted(local_hosts()):
+        if address not in {"127.0.0.1", "localhost", "[::1]"} and address[0].isdigit():
+            print(f"Magnolia terminal: http://{address}:{port}/", flush=True)
     threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()

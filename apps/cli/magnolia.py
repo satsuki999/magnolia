@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MAX_FILE = 1024 * 1024
 MAX_NOTES = 1000
 MAX_TOTAL = 40 * MAX_FILE
@@ -123,7 +123,7 @@ def write_json(data, output):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="magnolia", description="Magnolia CLI — local Markdown vault analysis, no network.")
+    parser = argparse.ArgumentParser(prog="magnolia", description="Magnolia CLI — vault tools and public OSINT lookups.")
     parser.add_argument("--version", action="version", version=VERSION)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("scan", "export"):
@@ -139,8 +139,17 @@ def main(argv=None):
     verify = commands.add_parser("verify", help="Compare SHA-256 to a known digest")
     verify.add_argument("file")
     verify.add_argument("sha256")
+    lookup_cmd = commands.add_parser("lookup", help="Public OSINT lookup: DNS, RDAP, certificates, HTTP")
+    lookup_cmd.add_argument("target")
+    lookup_cmd.add_argument("--mode", choices=("auto", "dns", "rdap", "cert", "http"), default="auto")
     args = parser.parse_args(argv)
     try:
+        if args.command == "lookup":
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from lookup import lookup
+
+            print(json.dumps(lookup(args.target, args.mode), ensure_ascii=False, indent=2))
+            return 0
         if args.command == "hash":
             print(digest(args.file))
         elif args.command == "verify":

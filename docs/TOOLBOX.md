@@ -65,6 +65,7 @@ Standard library, offline. Details: [CLI.md](CLI.md).
 | `magnolia search <folder> <text>` | search a string in notes |
 | `magnolia hash <file>` | SHA-256 |
 | `magnolia verify <file> <sha256>` | compare a digest |
+| `magnolia lookup <target>` | public DNS, RDAP, certificates, HTTP headers |
 | `magnolia-terminal` | local terminal, same commands, no system shell |
 
 JSON export cannot be imported into the web workspace yet. Web import reads the vault from disk through `MAGNOLIA_VAULT_PATH`.
@@ -89,7 +90,7 @@ A valid IBAN or BIC is well-formed. That does not prove the account exists or wh
 
 | Module | Target |
 |---|---|
-| BLOOM | DNS, RDAP, certificates, public sources |
+| BLOOM | full OSINT workspace; CLI `lookup` already covers public DNS, RDAP, certificates, HTTP |
 | SAP | read-only Bitcoin, Ethereum, Solana |
 | PETAL | documents, isolated OCR, citations |
 | CANOPY | company registries |
